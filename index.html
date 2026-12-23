@@ -15,13 +15,13 @@
 <meta name="theme-color" content="#14191E">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/barlow-cond-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=2">
+<link rel="stylesheet" href="assets/site.css?v=4">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><nav class="wrap" aria-label="Main">
 <a class="me" href="#top">Adarsh Kumar</a>
-<a class="l" href="#powertrain">Powertrain</a><a class="l" href="#steering">Steering</a><a class="l" href="#work">Work</a><a class="l" href="#apps">Apps</a><a class="l" href="ai-experience.html">AI post</a><a class="l" href="#contact">Contact</a>
+<a class="l" href="drive.html">Drive</a><a class="l" href="#powertrain">Inside</a><a class="l" href="#steering">Steering</a><a class="l" href="#work">Work</a><a class="l" href="#apps">Apps</a><a class="l" href="ai-experience.html">AI post</a><a class="l" href="#contact">Contact</a>
 <a class="btn" href="#resume">Resume</a>
 </nav></header>
 
@@ -62,7 +62,7 @@
 <h1>Adarsh Kumar</h1>
 <p class="role">Forward Deployed Engineer for AUTOSAR and <span class="nb">AI-enabled</span> automotive software</p>
 <p class="lead">I lead a 20-engineer Steer-by-Wire team at ZF Group and use AI to automate debugging and repetitive work. I am also working on a Software-Defined Vehicle prototype.</p>
-<div class="cta"><a class="btn" href="#powertrain">Look inside the car</a><a class="btn alt" href="#work">My work</a></div>
+<div class="cta"><a class="btn" href="drive.html">Drive the car</a><a class="btn alt" href="#powertrain">Look inside the car</a></div>
 </div>
 <button class="stop" id="stop" type="button">Stop the car</button>
 </div>
@@ -78,31 +78,19 @@
 </div>
 
 <section class="power dark" id="powertrain"><div class="wrap">
-<h2>Powertrain: from the charger to the wheel</h2>
-<p class="sub">Power electronics is where I started, with an M.Tech in it and four years on inverter and motor projects.</p>
-<div class="inside"><svg id="car" viewBox="0 0 900 450" role="img" aria-label="Top view of an electric car showing the charge port, DC-DC converter, battery, inverter, motor and steer-by-wire system">
-<path d="M150 130C190 100 260 98 330 98H600C690 98 760 112 776 160C786 195 786 265 776 300C760 348 690 362 600 362H330C260 362 190 360 150 330C128 305 122 270 122 230C122 190 128 155 150 130Z" fill="#1E262D" stroke="#8796A1" stroke-width="3"/>
-<g fill="none" stroke="#475560" stroke-width="2.500"><path d="M572 122C604 160 604 300 572 338M262 126C242 165 242 295 262 334M262 126C360 116 480 116 572 122M262 334C360 344 480 344 572 338M602 112C660 118 720 128 768 166M602 348C660 342 720 332 768 294"/></g>
-<path d="M757 128C770 138 778 152 781 168L766 160ZM757 332C770 322 778 308 781 292L766 300Z" fill="#fff"/>
-<path d="M150 134L132 162 144 160ZM150 326L132 298 144 300Z" fill="#E5483B"/>
-<path d="M225 122V338M650 122V338" stroke="#6B7984" stroke-width="7"/>
-<g fill="#F4F6F7"><rect x="184" y="90" width="82" height="30" rx="8"/><rect x="184" y="340" width="82" height="30" rx="8"/><rect id="fl" x="609" y="90" width="82" height="30" rx="8"/><rect id="fr" x="609" y="340" width="82" height="30" rx="8"/></g>
-<g fill="none" stroke="#7A3A0B" stroke-width="7"><path d="M176 134H398M430 150V166M346 230H330M286 230H262"/></g>
-<g class="flow" fill="none" stroke="#FF7A1A" stroke-width="7" stroke-dasharray="14 18"><path d="M176 134H398M430 150V166M346 230H330M286 230H262"/></g>
-<circle cx="170" cy="134" r="9" fill="#FF7A1A"/>
-<rect x="398" y="118" width="64" height="32" rx="5" fill="#14191E" stroke="#FF7A1A" stroke-width="3"/><path d="M414 134h12M434 134h12M430 126v16" stroke="#fff" stroke-width="2.500"/>
-<rect x="346" y="166" width="206" height="128" rx="8" fill="#14191E" stroke="#FF7A1A" stroke-width="3"/>
-<g fill="#33404A"><rect x="356" y="176" width="40" height="49" rx="3"/><rect x="404" y="176" width="40" height="49" rx="3"/><rect x="452" y="176" width="40" height="49" rx="3"/><rect x="500" y="176" width="42" height="49" rx="3"/><rect x="356" y="235" width="40" height="49" rx="3"/><rect x="404" y="235" width="40" height="49" rx="3"/><rect x="452" y="235" width="40" height="49" rx="3"/><rect x="500" y="235" width="42" height="49" rx="3"/></g>
-<rect x="286" y="206" width="44" height="48" rx="5" fill="#14191E" stroke="#FF7A1A" stroke-width="3"/><path d="M294 230c5-16 9-16 14 0s9 16 14 0" fill="none" stroke="#fff" stroke-width="2.500"/>
-<circle cx="225" cy="230" r="36" fill="#14191E" stroke="#FF7A1A" stroke-width="3"/><circle cx="225" cy="230" r="17" fill="none" stroke="#fff" stroke-width="4"/><path d="M225 230v-26" stroke="#fff" stroke-width="4" id="rot"/>
-<g fill="none" stroke="#1B6B4C" stroke-width="5"><path d="M590 278V230H626M650 208V126M650 252V334"/></g>
-<g class="flow" fill="none" stroke="#2FD08F" stroke-width="5" stroke-dasharray="7 9"><path d="M590 278V230H626M650 208V126M650 252V334"/></g>
-<rect x="626" y="208" width="48" height="44" rx="5" fill="#14191E" stroke="#2FD08F" stroke-width="3"/><path d="M638 222h24M638 230h24M638 238h14" stroke="#fff" stroke-width="2.500"/>
-<g id="sw"><circle cx="590" cy="300" r="23" fill="#14191E" stroke="#fff" stroke-width="6"/><path d="M568 300h44M590 300v22" stroke="#fff" stroke-width="5"/><path d="M590 273v8" stroke="#2FD08F" stroke-width="7"/></g>
-<g stroke="#8796A1" stroke-width="2" fill="none"><path d="M170 124V64M430 117V64M668 207L716 64M206 262L172 392M308 255L318 392M450 295V392M598 326L622 392"/></g>
-<text x="170" y="52" text-anchor="middle">Charge port</text><text x="430" y="52" text-anchor="middle">DC-DC converter</text><text x="726" y="52" text-anchor="middle">Steering ECU</text>
-<text x="165" y="418" text-anchor="middle">Motor</text><text x="318" y="418" text-anchor="middle">Inverter</text><text x="455" y="418" text-anchor="middle">Battery</text><text x="640" y="418" text-anchor="middle">Steering wheel</text>
-</svg><div><p>Power flows from the charge port through the DC-DC converter into the battery, then through the inverter to the motor. A separate signal path steers the front wheels.</p><p class="key"><span><i></i>High-voltage power</span><span><i class="s"></i>Control signals</span></p><div class="steer"><label for="steer">Steer the car</label><input id="steer" type="range" min="-150" max="150" value="0"><span class="out" id="so">0°</span></div></div></div>
+<h2>Inside the car: steering and powertrain</h2>
+<p class="sub">Choose a steering type and see how the steering wheel reaches the front wheels. The whole-car view adds the EV powertrain, where I spent my first four years.</p>
+<div class="see3d" id="inside">
+<div class="pick">
+<fieldset><legend>Steering type</legend><div class="seg"><label><input type="radio" name="ity" value="cd" checked><span>Column Drive (CD)</span></label><label><input type="radio" name="ity" value="bd"><span>Belt Drive (BD)</span></label><label><input type="radio" name="ity" value="sbw"><span>Steer-by-Wire</span></label></div></fieldset>
+<fieldset><legend>ADAS level</legend><div class="seg"><label><input type="radio" name="ilv" value="2" checked><span>Level 2</span></label><label><input type="radio" name="ilv" value="3"><span>Level 3</span></label><label><input type="radio" name="ilv" value="4"><span>Level 4</span></label></div></fieldset>
+<fieldset><legend>View</legend><div class="seg"><label><input type="radio" name="ivw" value="steer" checked><span>Steering</span></label><label><input type="radio" name="ivw" value="car"><span>Whole car</span></label></div></fieldset>
+</div>
+<p class="sees" id="sees" aria-live="polite"></p>
+<div class="see" id="see" role="img" aria-label="See-through 3D car showing the steering wheel, shaft, rack, tie rods and front wheels"><p class="nosteer" id="nosteer" hidden>No steering wheel required at all</p><p class="seefail" id="seefail" hidden>This browser cannot show the 3D car. The steering diagram in the next section shows the same parts.</p></div>
+<div class="steer"><label for="isteer">Turn the wheels</label><input id="isteer" type="range" min="-100" max="100" value="0"><span class="out" id="iso">Straight</span></div>
+<p class="note" style="margin-top:4px">Drag the car to look around it.</p>
+</div>
 <div class="sys">
 <article>
 <svg viewBox="0 0 340 232" role="img" aria-label="Closed-loop EV drive control: controller, inverter and motor, with a graph of actual speed following the target speed">
@@ -124,16 +112,22 @@
 <h3>Motor control algorithms</h3><p>Developed BLDC motor control in MATLAB/Simulink and validated it at MIL and SIL level. The controller switches three phases to pull the rotor round.</p>
 <div class="ctl"><label for="ms">Motor speed</label><span class="out" id="mso">40%</span><input id="ms" type="range" min="0" max="100" value="40"></div>
 </article>
-<article>
-<svg viewBox="0 0 340 232" role="img" aria-label="Step-down DC-DC converter circuit with a switch, diode, inductor and capacitor charging a battery">
-<g fill="none" stroke="#FF7A1A" stroke-width="3.500"><path d="M34 62V30H84M124 30H158M158 30H176c0-13 16-13 16 0c0-13 16-13 16 0c0-13 16-13 16 0c0-13 16-13 16 0H298V52"/></g>
-<g fill="none" stroke="#8796A1" stroke-width="3"><path d="M34 86V118H298V104M158 30V62M158 84V118M262 30V66M262 76V118"/></g>
-<g fill="none" stroke="#fff" stroke-width="3"><path d="M20 62H48M26 74H42M20 86H48M246 66H278M246 76H278M146 62H170M146 84L158 63 170 84Z"/><path id="swt" d="M84 30L122 30"/><circle cx="84" cy="30" r="3.500" fill="#fff"/><circle cx="124" cy="30" r="3.500" fill="#fff"/></g>
-<rect x="282" y="54" width="32" height="50" rx="4" fill="#14191E" stroke="#FF7A1A" stroke-width="3"/><rect x="291" y="48" width="14" height="6" fill="#FF7A1A"/><rect id="bat" x="286" y="70" width="24" height="30" fill="#FF7A1A"/>
-<text x="104" y="54" text-anchor="middle">Switch</text><text x="208" y="14" text-anchor="middle">Inductor</text>
-<path d="M20 146V218H326" fill="none" stroke="#6B7984" stroke-width="2"/><path id="pw" fill="none" stroke="#2FD08F" stroke-width="2.500"/><path id="vo" fill="none" stroke="#FF7A1A" stroke-width="3.500"/></svg>
-<h3>DC-DC converter for charging</h3><p>Worked on DC-DC conversion for vehicle charging. A longer switch-on time (green) gives a higher output voltage (orange).</p>
-<div class="ctl"><label for="du">Switch-on time</label><span class="out" id="duo">55%</span><input id="du" type="range" min="10" max="90" value="55"></div>
+<article class="wide"><div class="cir"><svg id="smps" viewBox="0 0 810 350" role="img" aria-label="Isolated full-bridge SMPS DC-DC converter: DC input, four MOSFET switches, high-frequency transformer, diode rectifier, LC filter, battery and PWM controller with feedback">
+<path d="M50 128V60H190V140M50 172V240H190V140M190 60H290V240H190M110 60V143M110 157V240M190 140H282a8 8 0 0 1 16 0H350V110H370M290 165H350V190H370M412 110H440V140H480M412 190H440V165H472a8 8 0 0 1 16 0H560M480 240V60H560V240H480M560 60H590M660 60H750V118M560 240H750V182M690 60V143M690 157V240" fill="none" stroke="#71808B" stroke-width="3"/>
+<g id="pa" class="flow" fill="none" stroke="#FF7A1A" stroke-width="5" stroke-dasharray="14 18"><path d="M50 128V60H190V140H282a8 8 0 0 1 16 0H350V110H370V190H350V165H290V240H50V172"/><path d="M412 190V110H440V140H480V60H590M660 60H750V118M750 182V240H560V165H488a8 8 0 0 0-16 0H440V190H412"/></g><g id="pb" class="flow" fill="none" stroke="#FF7A1A" stroke-width="5" stroke-dasharray="14 18"><path d="M50 128V60H290V165H350V190H370V110H350V140H298a8 8 0 0 0-16 0H190V240H50V172"/><path d="M412 110V190H440V165H472a8 8 0 0 1 16 0H560V60H590M660 60H750V118M750 182V240H480V140H440V110H412"/></g>
+<path d="M32 128H68M40 143H60M32 158H68M40 172H60" stroke="#fff" stroke-width="4"/><path d="M50 128V128M96 143H124M96 157H124M676 143H704M676 157H704" stroke="#fff" stroke-width="4"/>
+<g id="q1"><rect x="152" y="73" width="56" height="54" rx="8" fill="#14191E"/><path d="M190 60V86H176M190 140V114H176M176 100H190V114M176 80V92M176 94V106M176 108V120M168 82V118M156 114H168" fill="none" stroke="#fff" stroke-width="3"/><path d="M177 100l8-5v10z" fill="#fff"/><text x="212" y="107">Q1</text></g><g id="q2"><rect x="152" y="173" width="56" height="54" rx="8" fill="#14191E"/><path d="M190 160V186H176M190 240V214H176M176 200H190V214M176 180V192M176 194V206M176 208V220M168 182V218M156 214H168" fill="none" stroke="#fff" stroke-width="3"/><path d="M177 200l8-5v10z" fill="#fff"/><text x="212" y="207">Q2</text></g><g id="q3"><rect x="252" y="73" width="56" height="54" rx="8" fill="#14191E"/><path d="M290 60V86H276M290 140V114H276M276 100H290V114M276 80V92M276 94V106M276 108V120M268 82V118M256 114H268" fill="none" stroke="#fff" stroke-width="3"/><path d="M277 100l8-5v10z" fill="#fff"/><text x="312" y="107">Q3</text></g><g id="q4"><rect x="252" y="178" width="56" height="54" rx="8" fill="#14191E"/><path d="M290 165V191H276M290 245V219H276M276 205H290V219M276 185V197M276 199V211M276 213V225M268 187V223M256 219H268" fill="none" stroke="#fff" stroke-width="3"/><path d="M277 205l8-5v10z" fill="#fff"/><text x="312" y="212">Q4</text></g>
+<rect x="358" y="104" width="66" height="92" fill="#1E262D"/><path d="M370 110a10.0 10.0 0 0 1 0 20.0a10.0 10.0 0 0 1 0 20.0a10.0 10.0 0 0 1 0 20.0a10.0 10.0 0 0 1 0 20.0" fill="none" stroke="#fff" stroke-width="4"/><path d="M388 106V194M395 106V194" stroke="#fff" stroke-width="3"/><path d="M412 110a10.0 10.0 0 0 0 0 20.0a10.0 10.0 0 0 0 0 20.0a10.0 10.0 0 0 0 0 20.0a10.0 10.0 0 0 0 0 20.0" fill="none" stroke="#fff" stroke-width="4"/><circle cx="362" cy="101" r="4" fill="#fff"/><circle cx="420" cy="101" r="4" fill="#fff"/>
+<g><path d="M467 111L480 89L493 111Z" fill="#14191E" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M466 88H494" stroke="#fff" stroke-width="3"/></g><g><path d="M467 216L480 194L493 216Z" fill="#14191E" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M466 193H494" stroke="#fff" stroke-width="3"/></g><g><path d="M547 111L560 89L573 111Z" fill="#14191E" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M546 88H574" stroke="#fff" stroke-width="3"/></g><g><path d="M547 216L560 194L573 216Z" fill="#14191E" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M546 193H574" stroke="#fff" stroke-width="3"/></g>
+<rect x="588" y="46" width="74" height="22" fill="#1E262D"/><path d="M590 60a8.750 11 0 0 1 17.500 0a8.750 11 0 0 1 17.500 0a8.750 11 0 0 1 17.500 0a8.750 11 0 0 1 17.500 0" fill="none" stroke="#fff" stroke-width="4"/>
+<rect x="730" y="122" width="40" height="60" rx="5" fill="#14191E" stroke="#FF7A1A" stroke-width="3"/><rect x="741" y="115" width="18" height="7" fill="#FF7A1A"/><rect id="bat" x="735" y="140" width="30" height="37" fill="#FF7A1A"/>
+<g fill="none" stroke="#2FD08F" stroke-width="3" stroke-dasharray="6 6"><path d="M750 60H795V310H502M308 310H140V262"/></g><path d="M132 264L140 248 148 264ZM514 302L500 310 514 318Z" fill="#2FD08F"/><path d="M128 246H330" stroke="#2FD08F" stroke-width="3"/>
+<rect x="308" y="284" width="192" height="52" rx="8" fill="#14191E" stroke="#2FD08F" stroke-width="3"/><text x="404" y="318" text-anchor="middle">PWM controller</text><text x="650" y="300" text-anchor="middle" class="sg">Voltage feedback</text><text x="222" y="300" text-anchor="middle" class="sg">Gate signals</text>
+<text x="56" y="32" text-anchor="middle">DC input</text><text x="240" y="32" text-anchor="middle">Full bridge</text><text x="391" y="226" text-anchor="middle">Transformer</text><text x="520" y="32" text-anchor="middle">Rectifier</text><text x="640" y="32" text-anchor="middle">LC filter</text><text x="750" y="32" text-anchor="middle">Battery</text>
+</svg></div>
+<div class="tx"><h3>Isolated DC-DC converter (SMPS) for charging</h3><p>Worked on DC-DC conversion for vehicle charging. The MOSFETs switch the DC at high frequency, a small transformer isolates and changes the voltage, and the rectifier and filter give the battery smooth DC.</p>
+<svg viewBox="0 0 340 176" role="img" aria-label="Transformer voltage pulses and smooth output voltage"><text x="0" y="16" class="wl">Transformer voltage</text><path d="M0 58H340M0 170H340" stroke="#475560" stroke-width="1.500"/><path id="pw" fill="none" stroke="#fff" stroke-width="2.500"/><text x="0" y="112" class="wl">Output voltage</text><path id="vo" fill="none" stroke="#FF7A1A" stroke-width="3.500"/><path id="cur" d="M0 24V170" stroke="#2FD08F" stroke-width="2"/></svg>
+<div class="ctl"><label for="du">Duty cycle</label><span class="out" id="duo">55%</span><input id="du" type="range" min="10" max="90" value="55"></div></div>
 </article>
 </div>
 <p class="note">These are simplified drawings I use to explain the idea. They are not designs from my employers or their customers.</p>
@@ -151,8 +145,8 @@
 </div>
 <div class="view" style="margin-top:20px">
 <svg id="sys" viewBox="70 6 760 450" role="img" aria-label="Front axle seen from above with steering wheel, steering ECU, motor, rack, front wheels, ADAS computer and sensors">
-<g fill="none" stroke="#1B6B4C" stroke-width="5"><path d="M565 42H612V346H660M660 386H590M318 372H400"/></g>
-<g class="flow sim" fill="none" stroke="#2FD08F" stroke-width="5" stroke-dasharray="7 9"><path d="M565 42H612V346H660M660 386H590M318 372H400"/></g>
+<g fill="none" stroke="#1B6B4C" stroke-width="5"><path d="M565 42H612V346H660M660 386H590"/><path class="hwire" d="M318 372H400"/></g>
+<g class="flow sim" fill="none" stroke="#2FD08F" stroke-width="5" stroke-dasharray="7 9"><path d="M565 42H612V346H660M660 386H590"/><path class="hwire" d="M318 372H400"/></g>
 <g id="shaft" stroke="#A9B5BE" stroke-width="12" stroke-linecap="round"><path d="M260 312V196"/></g>
 <rect x="228" y="174" width="420" height="32" rx="8" fill="#33404A" stroke="#8796A1" stroke-width="2.500"/>
 <path id="rack" stroke="#F4F6F7" stroke-width="12" fill="none"/><path id="teeth" d="M240 190H636" stroke="#14191E" stroke-width="12" stroke-dasharray="4 7"/>
@@ -167,6 +161,7 @@
 <g id="la"><rect x="414" y="366" width="76" height="60" rx="6" fill="#1B6B4C"/><text x="452" y="405" text-anchor="middle">A</text></g><g id="lb"><rect x="500" y="366" width="76" height="60" rx="6" fill="#33404A"/><text x="538" y="405" text-anchor="middle">B</text></g>
 <rect x="660" y="322" width="152" height="88" rx="10" fill="#14191E" stroke="#2FD08F" stroke-width="3"/><text x="736" y="360" text-anchor="middle">ADAS</text><text x="736" y="390" text-anchor="middle">computer</text>
 <rect x="318" y="16" width="247" height="52" rx="10" fill="#14191E" stroke="#2FD08F" stroke-width="3"/><text x="441" y="51" text-anchor="middle">Camera and radar</text>
+<g id="nowheel" style="display:none"><text x="228" y="360" text-anchor="middle">No steering wheel</text><text x="228" y="390" text-anchor="middle">required at all</text></g>
 <g id="hw"><circle cx="260" cy="372" r="54" fill="#1E262D" stroke="#fff" stroke-width="12"/><path d="M210 372H310M260 372V420" stroke="#fff" stroke-width="10"/><path d="M260 311V325" stroke="#FF7A1A" stroke-width="14"/></g>
 </svg>
 <div class="roadbox"><svg id="road" viewBox="0 0 300 450" preserveAspectRatio="xMidYMax slice" role="img" aria-label="The car driving on the road, seen from above"><g id="rd"></g>
@@ -267,7 +262,8 @@
 <p class="foot">Adarsh Kumar, Hyderabad, India. This is my personal site. It does not represent my employer.</p>
 </div></footer>
 </main>
-<script src="assets/site.js"></script>
-<script src="assets/steering.js"></script>
+<script src="assets/site.js?v=4"></script>
+<script src="assets/steering.js?v=4"></script>
+<script type="module" src="assets/inside.js?v=4"></script>
 </body>
 </html>

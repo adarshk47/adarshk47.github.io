@@ -12,9 +12,10 @@ const WHO={2:'Level 2: the car helps. The driver watches the road and stays resp
 const joined=()=>ty!=='sbw';
 function reset(){f=F[lv][fi];t=s=ph=act=next=0;v=1;mode='auto';fault=false;q=[];lines=[];box.textContent='';
 ['cd','bd','sbw'].forEach(k=>$('k-'+k).className=k===ty?'on':'');$('shaft').style.display=$('pin').style.display=joined()?'':'none';$('g-sbw').style.display=ty==='sbw'?'':'none';$('g-cd').style.display=ty==='cd'?'':'none';$('g-bd').style.display=ty==='cd'?'none':'';
+const l4=lv===4;if(l4)for(const k of['shaft','pin','g-sbw','g-cd'])$(k).style.display='none';if(l4)$('g-bd').style.display='';$('hw').style.display=l4?'none':'';$('nowheel').style.display=l4?'':'none';document.querySelectorAll('.hwire').forEach(e=>e.style.display=l4?'none':'');document.querySelectorAll('[name=ty]').forEach(e=>{e.disabled=l4;e.checked=e.value===ty});
 $('fail').textContent='Fail ECU lane A';lane();who(WHO[lv]);
 log('System',`${T[ty][0]} selected`);log('ECU','Lanes A and B passed the self-check');log('Sensors','Lane lines found'+(f.lead||f.lc?', vehicle ahead detected':''));log('ADAS',`Level ${lv} on: ${f.n}`);
-if(ty==='sbw')log('Steering',lv===2?'Feedback motor gives road feel to the driver':'Steering wheel stays still while the car steers');else log('Steering','Steering wheel turns with the rack');
+if(lv===4)log('Steering','No steering wheel, shaft or column in this car');else if(ty==='sbw')log('Steering',lv===2?'Feedback motor gives road feel to the driver':'Steering wheel stays still while the car steers');else log('Steering','Steering wheel turns with the rack');
 next=1.6;draw(0)}
 function lane(){$('la').firstChild.setAttribute('fill',fault?'#B3261E':'#1B6B4C');$('lb').firstChild.setAttribute('fill',fault?'#1B6B4C':'#33404A')}
 function feats(){$('ft').innerHTML=F[lv].map((x,i)=>`<label><input type="radio" name="fe" value="${i}"${i===fi?' checked':''}><span>${x.n}</span></label>`).join('')}
@@ -49,7 +50,7 @@ $('hz').style.display=(mode==='stop'||mode==='done')&&t%1<.55?'':'none';
 $('v1').textContent=Math.round(f.k*v)+' km/h';$('v2').textContent=deg(act*f.h);$('v3').textContent=(Math.abs(act*f.h)/360*50).toFixed(1)+' mm'}
 function play(on){run=on;$('pause').textContent=run?'Pause':'Run'}
 document.querySelectorAll('[name=ty]').forEach(e=>e.addEventListener('change',()=>{ty=e.value;reset();play(true)}));
-document.querySelectorAll('[name=lv]').forEach(e=>e.addEventListener('change',()=>{lv=+e.value;fi=0;feats();reset();play(true)}));
+document.querySelectorAll('[name=lv]').forEach(e=>e.addEventListener('change',()=>{lv=+e.value;fi=0;if(lv===4)ty='sbw';feats();reset();play(true)}));
 $('ft').addEventListener('change',e=>{fi=+e.target.value;reset();play(true)});
 $('fail').addEventListener('click',fail);$('pause').addEventListener('click',()=>play(!run));
 $('save').addEventListener('click',()=>{const u=URL.createObjectURL(new Blob([`Simulated steering log\n${T[ty][0]}, Level ${lv}, ${f.n}\n\n${lines.join('\n')}\n`],{type:'text/plain'})),a=document.createElement('a');a.href=u;a.download='steering-log.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1e3)});
