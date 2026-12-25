@@ -6,7 +6,7 @@ const L=2.8;
 const TY={cd:{n:'Column Drive',lag:7,ratio:()=>17,car:'Compact city car'},bd:{n:'Belt Drive',lag:9.5,ratio:()=>15.5,car:'Large car or SUV'},sbw:{n:'Steer-by-Wire',lag:14,ratio:v=>lerp(5,15,clamp(v*3.6/90,0,1)),car:'Car made for self-driving'}};
 const LV={0:'No help',2:'Level 2',4:'Level 4'};
 /* ---------- state ---------- */
-let R,S,C,me,beam,world,ty='sbw',lv=2,G=null,keys={},touch={go:false,brake:false,steer:null},xr=false,view=0,muted=false,ac,prev,mode='menu',pr=1,prT=0,slow=.0167,shd=true;
+let R,S,C,me,beam,world,ty='sbw',lv=2,G=null,keys={},touch={go:false,brake:false,steer:null},xr=false,view=0,muted=false,ac,prev,mode='menu',ready=false,pr=1,prT=0,slow=.0167,shd=true;
 const fresh=()=>({s:0,d:OUT,x:pos(0,OUT)[0],z:0,yaw:phi(0),v:0,th:0,del:0,acc:0,t:0,ind:0,indT:0,horn:-9,hornN:0,score:0,ok:0,bad:0,stops:0,pass:0,red:0,hit:0,turn:0,over:0,overT:0,lastInd:-9,indSide:0,lane:0,km:0,next:0,track:new Map(),armed:0,top:0,ap:{lane:0,t:0,why:''},msgT:0,brk:false,wrong:0,aeb:-9,ratioTip:0,hitT:-9,ev:[],wetT:0,wetN:-9,close:0,closeN:-9,zone:'',wT:0,wN:'',hornMiss:0});
 /* ---------- other vehicles ---------- */
 let npc=[],opp=[],wx='mix',wet=0,W=null;
@@ -123,12 +123,12 @@ async function share(){rename();const text=`I scored ${last.s} driving to Ideal 
 /* ---------- start ---------- */
 function start(){audio();G=fresh();W=null;for(const q of sigs){q.armed=false;q.wait=0;q.t=0;setSig(q,'g')}sigs.forEach((q,i)=>q.red=i!==2);traffic();opp.forEach((o,i)=>o.s=60+i*42);me.setType(ty,lv===4);rig();$('notes').innerHTML='';$('menu').hidden=$('end').hidden=true;$('hud').hidden=false;mode='run';keys={};touch={go:false,brake:false,steer:null};$('pads').classList.toggle('auto',lv===4);$('pause').textContent='Pause';$('shared').textContent='';prev=undefined;draw(0,true);R.domElement.focus?.()}
 function menu(){mode='menu';$('hud').hidden=$('end').hidden=true;$('menu').hidden=false;if(ch){$('chal').hidden=false;$('chal').textContent=`${ch.n} scored ${ch.s}${ch.t?' with '+TY[ch.t].n:''}. Beat it.`}}
-function pick(){ty=document.querySelector('[name=gt]:checked').value;lv=+document.querySelector('[name=gl]:checked').value;wx=document.querySelector('[name=gw]:checked').value;const l4=lv===4;document.querySelectorAll('[name=gt]').forEach(e=>e.disabled=l4);$('l4n').hidden=!l4;if(l4)ty='sbw';$('startb').textContent=l4?'Watch the car drive':'Start driving'}
+function pick(){ty=document.querySelector('[name=gt]:checked').value;lv=+document.querySelector('[name=gl]:checked').value;wx=document.querySelector('[name=gw]:checked').value;const l4=lv===4;document.querySelectorAll('[name=gt]').forEach(e=>e.disabled=l4);$('l4n').hidden=!l4;if(l4)ty='sbw';if(ready)$('startb').textContent=l4?'Watch the car drive':'Start driving'}
 function xray(o){xr=o;me.xray(o);me.inside.visible=o;$('xr').setAttribute('aria-pressed',o)}
 function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h);C.aspect=w/h;C.fov=w<h?62:55;C.updateProjectionMatrix()}
 // measure this device once behind the menu and pick a quality it can hold
 function tune(){try{R.compile(S,C);const gl=R.getContext(),px=new Uint8Array(4),go=()=>{const t=performance.now();for(let i=0;i<3;i++){draw(.016);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px)}return(performance.now()-t)/3};go();for(let i=0;i<5&&go()>15.5;i++){if(pr>1.05)R.setPixelRatio(pr=1);else if(shd){shd=false;shadows(false)}else if(pr>.7)R.setPixelRatio(pr*=.84)}}catch(e){}}
-function init(){try{R=new T.WebGLRenderer({antialias:devicePixelRatio<2,powerPreference:'high-performance'})}catch(e){$('nogl').hidden=false;$('startb').disabled=true;return}
+function init(){try{R=new T.WebGLRenderer({antialias:devicePixelRatio<2,powerPreference:'high-performance'})}catch(e){$('nogl').hidden=false;$('startb').textContent='Not available';return false}
 R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.02;R.setPixelRatio(pr=Math.min(devicePixelRatio,1.5));$('stage').append(R.domElement);S=new T.Scene();S.environment=studio(R);S.environmentIntensity=.7;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;C=new T.PerspectiveCamera(55,1,.2,900);
 buildWorld(S,studio(R,true));me=makeCar({inside:true,name:'Adarsh Ideal',step:.035});me.inside.visible=false;S.add(me.g);
 {const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');for(const o of[-22,22]){const q=x.createRadialGradient(64+o,118,4,64+o*1.3,70,62);q.addColorStop(0,'rgba(255,240,205,.95)');q.addColorStop(1,'rgba(255,240,205,0)');x.fillStyle=q;x.fillRect(0,0,128,128)}const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;beam=new T.Mesh(new T.PlaneGeometry(8,17),new T.MeshBasicMaterial({map:t,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending}));beam.rotation.x=-Math.PI/2;beam.position.set(0,.03,-10.4);me.g.add(beam)}
@@ -141,4 +141,4 @@ $('horn').addEventListener('click',horn);$('il').addEventListener('click',()=>in
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='run')$('pause').click()});
 $('startb').addEventListener('click',()=>{pick();start()});$('again').addEventListener('click',start);$('other').addEventListener('click',menu);$('share').addEventListener('click',share);$('nm').addEventListener('input',rename);document.querySelectorAll('[name=gt],[name=gl],[name=gw]').forEach(e=>e.addEventListener('change',pick));
 document.querySelector('[name=gt][value=cd]').checked=true;document.querySelector('[name=gl][value="2"]').checked=true;document.querySelector('[name=gw][value=mix]').checked=true;pick();
-(document.fonts?.load?document.fonts.load('700 80px BarlowC').catch(()=>{}):Promise.resolve()).then(()=>{init();menu()});
+(document.fonts?.load?document.fonts.load('700 80px BarlowC').catch(()=>{}):Promise.resolve()).then(()=>new Promise(r=>setTimeout(r,60))).then(()=>{if(init()!==false){ready=true;$('startb').disabled=false;pick()}menu()});
