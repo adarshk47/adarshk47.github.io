@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#14191E">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/barlow-cond-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=4">
+<link rel="stylesheet" href="assets/site.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -88,8 +88,10 @@
 </div>
 <p class="sees" id="sees" aria-live="polite"></p>
 <div class="see" id="see" role="img" aria-label="See-through 3D car showing the steering wheel, shaft, rack, tie rods and front wheels"><p class="nosteer" id="nosteer" hidden>No steering wheel required at all</p><p class="seefail" id="seefail" hidden>This browser cannot show the 3D car. The steering diagram in the next section shows the same parts.</p></div>
-<div class="steer"><label for="isteer">Turn the wheels</label><input id="isteer" type="range" min="-100" max="100" value="0"><span class="out" id="iso">Straight</span></div>
-<p class="note" style="margin-top:4px">Drag the car to look around it.</p>
+<div class="steer"><label for="isteer" id="isl">Turn the steering wheel</label><input id="isteer" type="range" min="-200" max="200" value="0"><span class="out" id="iso">Straight</span></div>
+<div class="cmp3" id="cmp3"><fieldset><legend>Car speed</legend><div class="seg"><label><input type="radio" name="isp" value="5" checked><span>Parking</span></label><label><input type="radio" name="isp" value="45"><span>City, 45 km/h</span></label><label><input type="radio" name="isp" value="90"><span>Highway, 90 km/h</span></label></div></fieldset>
+<div class="bars"><p>Tyre angle for this steering turn</p><dl><div id="r-cd"><dt>Column Drive</dt><dd><i id="c-cd"></i></dd><dd class="n" id="n-cd">0°</dd></div><div id="r-bd"><dt>Belt Drive</dt><dd><i id="c-bd"></i></dd><dd class="n" id="n-bd">0°</dd></div><div id="r-sbw"><dt>Steer-by-Wire</dt><dd><i id="c-sbw"></i></dd><dd class="n" id="n-sbw">0°</dd></div></dl></div></div>
+<p class="note" style="margin-top:14px">Drag the car to look around it.</p>
 </div>
 <div class="sys">
 <article>
@@ -147,7 +149,7 @@
 <svg id="sys" viewBox="70 6 760 450" role="img" aria-label="Front axle seen from above with steering wheel, steering ECU, motor, rack, front wheels, ADAS computer and sensors">
 <g fill="none" stroke="#1B6B4C" stroke-width="5"><path d="M565 42H612V346H660M660 386H590"/><path class="hwire" d="M318 372H400"/></g>
 <g class="flow sim" fill="none" stroke="#2FD08F" stroke-width="5" stroke-dasharray="7 9"><path d="M565 42H612V346H660M660 386H590"/><path class="hwire" d="M318 372H400"/></g>
-<g id="shaft" stroke="#A9B5BE" stroke-width="12" stroke-linecap="round"><path d="M260 312V196"/></g>
+<g id="shaft" stroke="#A9B5BE" stroke-width="12" stroke-linecap="round"><path d="M260 312V196"/><path id="shaftM" d="M260 312V196" stroke="#FF7A1A" stroke-dasharray="6 16" stroke-linecap="butt"/></g>
 <rect x="228" y="174" width="420" height="32" rx="8" fill="#33404A" stroke="#8796A1" stroke-width="2.500"/>
 <path id="rack" stroke="#F4F6F7" stroke-width="12" fill="none"/><path id="teeth" d="M240 190H636" stroke="#14191E" stroke-width="12" stroke-dasharray="4 7"/>
 <path id="tl" stroke="#A9B5BE" stroke-width="8" stroke-linecap="round"/><path id="tr" stroke="#A9B5BE" stroke-width="8" stroke-linecap="round"/>
@@ -168,16 +170,17 @@
 <g id="lead"><rect x="-17" y="-31" width="34" height="62" rx="10" fill="#8796A1"/><rect x="-13" y="-14" width="26" height="30" rx="5" fill="#33404A"/></g>
 <g id="ego"><rect x="-17" y="-32" width="34" height="64" rx="10" fill="#FF7A1A"/><rect x="-13" y="-16" width="26" height="32" rx="5" fill="#14191E"/><g id="hz" fill="#FFD23F"><rect x="-17" y="-32" width="8" height="7" rx="2"/><rect x="9" y="-32" width="8" height="7" rx="2"/><rect x="-17" y="25" width="8" height="7" rx="2"/><rect x="9" y="25" width="8" height="7" rx="2"/></g></g></svg></div>
 </div>
-<div class="who"><p id="who" aria-live="polite"></p><dl><div><dt>Speed</dt><dd id="v1"></dd></div><div><dt>Steering angle</dt><dd id="v2"></dd></div><div><dt>Rack travel</dt><dd id="v3"></dd></div></dl></div>
+<div class="who"><p id="who" aria-live="polite"></p><dl><div><dt>Speed</dt><dd id="v1"></dd></div><div><dt>Steering wheel</dt><dd id="v2"></dd></div><div><dt>Tyres</dt><dd id="v4"></dd></div><div><dt>Rack travel</dt><dd id="v3"></dd></div></dl></div>
 <div class="act"><button class="btn" id="fail" type="button">Fail ECU lane A</button><button class="btn alt" id="pause" type="button">Pause</button><button class="btn alt" id="save" type="button">Save log</button></div>
 <div class="log" id="log" tabindex="0" role="region" aria-label="Steering log"></div>
 <div class="kinds">
-<article id="k-cd"><h3>Column Drive (CD)</h3><p>The motor sits on the steering column.</p><ul class="dots"><li>Compact, and often used in smaller cars</li><li>The motor is in the cabin, away from heat and water</li><li>The shaft joins the steering wheel to the rack</li></ul></article>
-<article id="k-bd"><h3>Belt Drive (BD)</h3><p>The motor sits beside the rack and drives it through a belt.</p><ul class="dots"><li>Gives high rack force for larger cars and SUVs</li><li>Works close to the wheels, for a direct response</li><li>The shaft is still there as a mechanical link</li></ul></article>
-<article id="k-sbw"><h3>Steer-by-Wire (SbW)</h3><p>No shaft. Sensors and an ECU connect the driver to the wheels.</p><ul class="dots"><li>The steering ratio can change with speed</li><li>The steering wheel can stay still while the car drives itself</li><li>Needs a backup lane, because there is no mechanical link</li></ul></article>
+<article id="k-cd"><h3>Column Drive (CD)</h3><p>A motor turns the steering column through a worm gear.</p><ul class="dots"><li>For compact and mid-size cars that need less steering force</li><li>The motor and column come as one unit inside the cabin</li><li>The shaft fixes the ratio, so full lock takes almost two turns in this model</li></ul></article>
+<article id="k-bd"><h3>Belt Drive (BD)</h3><p>A motor beside the rack pushes it through a toothed belt and a ball nut.</p><ul class="dots"><li>High rack force: up to 21 kN in ZF's published data</li><li>For SUVs and cars with a heavy front axle</li><li>The shaft is still there, so full lock takes over 1.7 turns in this model</li></ul></article>
+<article id="k-sbw"><h3>Steer-by-Wire (SbW)</h3><p>No shaft. A sensor reads the steering wheel, and a motor moves the rack.</p><ul class="dots"><li>A small steering turn gives a large tyre angle: full lock in about 200°</li><li>The ratio is quick for parking and calmer at high speed</li><li>A small motor gives road feel, and backup parts take over if one fails</li></ul></article>
 </div>
 </div>
-<p class="simnote">This is a teaching model with simulated values. Movements are drawn larger than real. It is not a design or data from my employer or its customers.</p>
+<p class="simnote">This is a teaching model with simulated values. Movements are drawn larger than real. It is not a design from my employer or its customers.</p>
+<p class="simnote">Public sources: <a href="https://www.zf.com/products/en/cars/products_64217.html">ZF Belt Drive</a>, <a href="https://press.zf.com/press/en/releases/release_89553.html">ZF Steer-by-Wire</a>, <a href="https://media.lexus.co.uk/?p=81826">Lexus Steer-by-Wire</a> and <a href="https://bosch-mobility.com/en/solutions/steering/electric-power-steering-with-servo-unit-on-the-steering-column">Bosch column drive</a>.</p>
 </section>
 
 <section class="s" id="work">
@@ -219,7 +222,7 @@
 <article class="app scan"><img class="i" src="assets/know-your-aura.webp" width="76" height="76" alt=""><div><h3>Know Your Aura</h3><p>Zodiac, numerology and palm readings, just for fun. This was my first published app.</p><p class="go"><a href="https://play.google.com/store/apps/details?id=com.auravision.app">Get it on Google Play</a></p></div></article>
 </div>
 <ul class="more">
-<li><h3><a href="https://github.com/adarshk47/correctguess">Trading dashboard</a></h3><p>Live Nifty 50 charts, option data and paper trading, in Python. A learning project, not trading advice.</p></li>
+<li><h3>Trading dashboard</h3><p>Live Nifty 50 charts, option data and paper trading, in Python. A learning project, not trading advice.</p></li>
 <li><h3><a href="https://mitrojan.in/">Mitrojan</a></h3><p>My website for daily scripture readings, games and more.</p></li>
 <li><h3><a href="https://www.youtube.com/@Adarsh_Vani">Adarsh Path on YouTube</a></h3><p>My views, lessons and game videos, in Hindi.</p></li>
 </ul>
@@ -258,12 +261,12 @@
 <footer class="contact" id="contact"><div class="lane" aria-hidden="true"></div><div class="wrap">
 <h2>Want to build something with AI, or learn how?</h2>
 <p>Write to me about automotive software, an app idea or getting started with AI. I'm happy to help beginners.</p>
-<div class="cta"><a class="btn" href="mailto:aiforsmart@gmail.com">Email me</a><a class="btn alt" href="https://www.linkedin.com/in/adarshideal">LinkedIn</a><a class="btn alt" href="https://github.com/adarshk47">GitHub</a><a class="btn alt" href="https://www.youtube.com/@Adarsh_Vani">YouTube</a><a class="btn alt" href="assets/Adarsh_Kumar_Resume.pdf">Resume (PDF)</a></div>
+<div class="cta"><a class="btn" href="mailto:aiforsmart@gmail.com">Email me</a><a class="btn alt" href="https://www.linkedin.com/in/adarshideal">LinkedIn</a><a class="btn alt" href="https://www.youtube.com/@Adarsh_Vani">YouTube</a><a class="btn alt" href="assets/Adarsh_Kumar_Resume.pdf">Resume (PDF)</a></div>
 <p class="foot">Adarsh Kumar, Hyderabad, India. This is my personal site. It does not represent my employer.</p>
 </div></footer>
 </main>
-<script src="assets/site.js?v=4"></script>
-<script src="assets/steering.js?v=4"></script>
-<script type="module" src="assets/inside.js?v=4"></script>
+<script src="assets/site.js?v=6"></script>
+<script src="assets/steering.js?v=6"></script>
+<script type="module" src="assets/inside.js?v=6"></script>
 </body>
 </html>

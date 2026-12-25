@@ -3,67 +3,67 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Drive to iDealworld | Adarsh Kumar</title>
-<meta name="description" content="A normal city driving game. Try Column Drive, Belt Drive and Steer-by-Wire, follow the signals, overtake safely and compare your score.">
+<title>Drive to Ideal World | Adarsh Kumar</title>
+<meta name="description" content="A normal city drive through Hyderabad. Try Column Drive, Belt Drive and Steer-by-Wire, follow the signals, overtake safely and compare your score.">
 <link rel="canonical" href="https://adarshk47.github.io/drive.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://adarshk47.github.io/drive.html">
-<meta property="og:title" content="Drive to iDealworld">
-<meta property="og:description" content="Try three kinds of steering on a city road and beat my score.">
+<meta property="og:title" content="Drive to Ideal World">
+<meta property="og:description" content="Drive through Gachibowli, HITEC City, Madhapur and Film City, and beat my score.">
 <meta property="og:image" content="https://adarshk47.github.io/assets/og-drive.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#14191E">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=3">
-<link rel="stylesheet" href="assets/drive.css?v=1">
+<link rel="stylesheet" href="assets/site.css?v=6">
+<link rel="stylesheet" href="assets/drive.css?v=3">
 </head>
 <body class="game">
 <div id="stage"></div>
 <div id="hud" hidden>
-<dl class="topl card"><div><dt>Score</dt><dd id="sc">0</dd></div><div><dt>To iDealworld</dt><dd id="left">1.8 km</dd></div></dl>
+<dl class="topl card"><div><dt>Score</dt><dd id="sc">0</dd></div><div><dt>To Ideal World</dt><dd id="left">1.8 km</dd></div></dl>
 <div class="topr"><button type="button" id="xr" aria-pressed="false">See inside</button><button type="button" id="mute">Sound off</button><button type="button" id="pause">Pause</button><button type="button" id="quit">Exit</button></div>
-<div id="tip" role="status"></div><div id="notes"></div>
+<div id="zone" aria-live="polite"></div><div id="tip" role="status"></div><div id="notes"></div>
 <div class="botl"><div class="card" id="rig"><p id="rigname"></p>
 <svg viewBox="0 0 200 224" role="img" aria-label="Live steering: steering wheel, shaft, rack and front wheels">
 <g id="rk"><path d="M52 56H148" stroke="#F4F6F7" stroke-width="6"/></g><rect x="66" y="49" width="68" height="14" rx="4" fill="#475560"/><path d="M70 56H130" stroke="#14191E" stroke-width="5" stroke-dasharray="2 4"/>
 <path id="t1" stroke="#A9B5BE" stroke-width="4"/><path id="t2" stroke="#A9B5BE" stroke-width="4"/>
 <rect id="wl" x="12" y="8" width="20" height="56" rx="6" fill="#F4F6F7"/><rect id="wr" x="168" y="8" width="20" height="56" rx="6" fill="#F4F6F7"/>
-<path id="shaftS" d="M100 136V58" stroke="#A9B5BE" stroke-width="7"/>
+<path id="shaftS" d="M100 136V58" stroke="#A9B5BE" stroke-width="7"/><path id="shaftM" d="M100 136V58" stroke="#FF7A1A" stroke-width="7" stroke-dasharray="4 10"/>
 <g id="mcd"><rect x="44" y="97" width="46" height="22" rx="5" fill="#14191E" stroke="#FF7A1A" stroke-width="2.500"/><text x="67" y="113" text-anchor="middle">Motor</text><circle id="gr" cx="100" cy="108" r="12" fill="#14191E" stroke="#FF7A1A" stroke-width="6" stroke-dasharray="4.200 3.340"/></g>
-<g id="mbd"><rect x="112" y="46" width="11" height="42" rx="4" fill="#FF7A1A"/><rect x="126" y="70" width="48" height="22" rx="5" fill="#14191E" stroke="#FF7A1A" stroke-width="2.500"/><text x="150" y="86" text-anchor="middle">Motor</text></g>
+<g id="mbd"><rect x="111" y="45" width="13" height="44" rx="5" fill="#14191E" stroke="#FF7A1A" stroke-width="2"/><path id="beltS" d="M117.5 48V87" stroke="#FF7A1A" stroke-width="7" stroke-dasharray="3 3"/><rect x="126" y="70" width="48" height="22" rx="5" fill="#14191E" stroke="#FF7A1A" stroke-width="2.500"/><text x="150" y="86" text-anchor="middle">Motor</text></g>
 <g id="msb"><rect x="64" y="110" width="72" height="22" rx="5" fill="#14191E" stroke="#FF7A1A" stroke-width="2.500"/><text x="100" y="126" text-anchor="middle">Feedback</text></g>
 <text id="gapS" x="60" y="92" text-anchor="middle" style="fill:#FFB4AC">No shaft</text>
 <g id="hw"><circle cx="100" cy="176" r="37" fill="#1E262D" stroke="#fff" stroke-width="8"/><path d="M66 176H134M100 176V210" stroke="#fff" stroke-width="7"/><path d="M100 134V144" stroke="#FF7A1A" stroke-width="10"/></g>
-<text id="nos" x="100" y="160" text-anchor="middle" style="font-size:18px"><tspan x="100">No steering wheel</tspan><tspan x="100" dy="24">required at all</tspan></text></svg></div>
+<text id="nos" x="100" y="160" text-anchor="middle" style="font-size:18px"><tspan x="100">No steering wheel</tspan><tspan x="100" dy="24">required at all</tspan></text></svg><p id="rigang"></p></div>
 <div class="card fe"><dl id="feat"></dl></div></div>
 <div class="card spd"><div id="kmh">0</div><small>km/h, limit 50</small><span id="brk">Brake</span></div>
 <div class="keys" id="pads"><button type="button" id="il" aria-label="Left indicator">◀ Left<kbd>Q</kbd></button><button type="button" id="horn">Horn<kbd>H</kbd></button><button type="button" id="ir" aria-label="Right indicator">Right ▶<kbd>E</kbd></button><div class="pd"><button type="button" id="stopb">Brake<kbd>Down or Space</kbd></button><button type="button" id="go">Go<kbd>Up</kbd></button></div></div>
 </div>
 <div class="panel" id="menu"><div class="in">
 <a class="back" href="./">Back to my profile</a>
-<h1>Drive to iDealworld</h1>
+<h1>Drive to Ideal World</h1>
 <p class="chal" id="chal" hidden></p>
-<p>This is a normal city drive, not a race. Stop at red signals, use your indicator and horn to pass slow vehicles, and stay under 50 km/h.</p>
+<p>Drive through Hyderabad: Gachibowli, HITEC City, Madhapur, the cable bridge and Film City. This is not a race. Stop at red signals, use your indicator and horn to pass slow vehicles, and stay under 50 km/h.</p>
 <p id="nogl" hidden>This browser cannot run the 3D game. Please try a recent version of Chrome, Edge, Firefox or Safari.</p>
 <h2>Which steering do you want to try?</h2>
-<div class="types"><label><input type="radio" name="gt" value="cd" checked><span><b>Column Drive (CD)</b>The motor helps on the steering column. A shaft joins the wheel to the rack.<em>Suits small city cars</em></span></label>
-<label><input type="radio" name="gt" value="bd"><span><b>Belt Drive (BD)</b>A belt motor pushes the rack with more force, and the car responds sooner.<em>Suits large cars and SUVs</em></span></label>
-<label><input type="radio" name="gt" value="sbw"><span><b>Steer-by-Wire (SbW)</b>No shaft. The steering is quick at low speed and calmer at high speed.<em>Suits cars made for self-driving</em></span></label></div>
+<div class="types"><label><input type="radio" name="gt" value="cd" checked><span><b>Column Drive (CD)</b>The motor helps on the steering column. The shaft is fixed, so tyres turn 1° for every 17° of steering.<em>Suits compact city cars</em></span></label>
+<label><input type="radio" name="gt" value="bd"><span><b>Belt Drive (BD)</b>A belt motor pushes the rack with high force. The shaft is still fixed, at about 15.5° for 1°.<em>Suits large cars and SUVs</em></span></label>
+<label><input type="radio" name="gt" value="sbw"><span><b>Steer-by-Wire (SbW)</b>No shaft. At low speed 5° of steering turns the tyres 1°. The ratio rises with speed.<em>Suits cars made for self-driving</em></span></label></div>
 <p id="l4n" hidden>Level 4 needs no steering wheel, so the car uses its own steering. Your score is not saved.</p>
-<div class="menu2"><fieldset><legend>Driving help</legend><div class="seg"><label><input type="radio" name="gl" value="0"><span>No help</span></label><label><input type="radio" name="gl" value="2" checked><span>Level 2: keeps lane and distance</span></label><label><input type="radio" name="gl" value="4"><span>Level 4: car drives itself</span></label></div></fieldset><button class="btn" type="button" id="startb">Start driving</button></div>
+<div class="menu2"><fieldset><legend>Driving help</legend><div class="seg"><label><input type="radio" name="gl" value="0"><span>No help</span></label><label><input type="radio" name="gl" value="2" checked><span>Level 2: keeps lane and distance</span></label><label><input type="radio" name="gl" value="4"><span>Level 4: car drives itself</span></label></div></fieldset><fieldset><legend>Weather</legend><div class="seg"><label><input type="radio" name="gw" value="mix" checked><span>Changes on the way</span></label><label><input type="radio" name="gw" value="clear"><span>Clear</span></label><label><input type="radio" name="gw" value="cloudy"><span>Cloudy</span></label><label><input type="radio" name="gw" value="rain"><span>Rain</span></label></div></fieldset><button class="btn" type="button" id="startb">Start driving</button></div>
 <h2>Controls</h2>
 <div class="how"><div><b>Arrow keys</b> or WASD: go, brake and steer</div><div><b>Q and E</b>: left and right indicator</div><div><b>H</b>: horn</div><div><b>X</b>: see inside the car</div><div><b>On a phone</b>: drag the steering wheel and hold Go or Brake</div><div><b>P</b>: pause</div></div>
 </div></div>
 <div class="panel" id="end" hidden><div class="in">
-<h1 id="endh" tabindex="-1" style="outline:none">You reached iDealworld</h1>
+<h1 id="endh" tabindex="-1" style="outline:none">You reached Ideal World</h1>
 <div class="fin"><div><div id="ends">0</div><p id="endr"></p><p id="vs"></p><dl class="st" id="stat"></dl>
 <div id="mine"><div class="nm"><label>Your name<input id="nm" maxlength="16" autocomplete="nickname"></label><button class="btn" type="button" id="share">Challenge a friend</button></div><p id="shared" role="status"></p></div>
 <div class="cta"><button class="btn alt" type="button" id="again">Drive again</button><button class="btn alt" type="button" id="other">Try another steering</button></div></div>
-<div><h2 style="margin-top:0">Scores on this device</h2><table><tbody id="board"></tbody></table>
-<h2>Which steering is right?</h2><table><thead><tr><th>Steering</th><th>Suits</th><th>Least turning</th></tr></thead><tbody id="cmp"></tbody></table><p style="font-size:16px">Less turning means less work for the driver on the same road.</p></div></div>
+<div id="rev" class="rev"><h2 id="wrongh">What went wrong, and how to improve</h2><ul id="wrong" class="dots"></ul><h2 id="goodh">What went well</h2><ul id="good" class="dots ok"></ul></div></div>
+<div class="fin two2"><div><h2>Scores on this device</h2><table><tbody id="board"></tbody></table></div><div><h2>Which steering is right?</h2><table><thead><tr><th>Steering</th><th>Suits</th><th>Least turning</th></tr></thead><tbody id="cmp"></tbody></table><p style="font-size:16px">Drives with the same help level as this one. Less turning means less work for the driver.</p></div></div>
 <div class="play"><img src="assets/master-g.webp" width="72" height="72" alt=""><div><h2>Liked this? Play Master G</h2><p>20+ games in one free app, including Ludo, Saanp Seedhi and Raja Mantri.</p></div><a class="btn" href="https://play.google.com/store/apps/details?id=com.memorypuzzle.app">Get it on Google Play</a></div>
 <p class="more3">Also by me: <a href="https://play.google.com/store/apps/details?id=com.lifewithai.app">Life With AI</a> and <a href="https://play.google.com/store/apps/details?id=com.auravision.app">Know Your Aura</a>. <a href="./">See my profile</a>.</p>
 </div></div>
-<script type="module" src="assets/drive.js?v=2"></script>
+<script type="module" src="assets/drive.js?v=4"></script>
 </body>
 </html>
