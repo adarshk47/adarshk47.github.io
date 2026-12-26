@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#14191E">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/barlow-cond-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=7">
+<link rel="stylesheet" href="assets/site.css?v=8">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -61,7 +61,7 @@
 <div class="wrap ht">
 <h1>Adarsh Kumar</h1>
 <p class="role">Forward Deployed Engineer for AUTOSAR and <span class="nb">AI-enabled</span> automotive software</p>
-<p class="lead">I lead a 20-engineer Steer-by-Wire team at ZF Group and use AI to automate debugging and repetitive work. I am also working on a Software-Defined Vehicle prototype.</p>
+<p class="lead">I lead a Steer-by-Wire software team and use AI to automate debugging and repetitive work. I am also working on a Software-Defined Vehicle prototype.</p>
 <div class="cta"><a class="btn" href="drive.html">Drive the car</a><a class="btn alt" href="#powertrain">Look inside the car</a></div>
 </div>
 <button class="stop" id="stop" type="button">Stop the car</button>
@@ -70,9 +70,9 @@
 <div class="wrap">
 <ul class="facts">
 <li><b>9 years</b><span>in automotive software</span></li>
-<li><b>20 engineers</b><span>in the team I lead</span></li>
-<li><b>18 to 4 min</b><span>build time, after CI/CD changes</span></li>
-<li><b>7 car makers</b><span>served across global projects</span></li>
+<li><b>AUTOSAR</b><span>integration, from code to release</span></li>
+<li><b>ASIL-D</b><span>Steer-by-Wire software</span></li>
+<li><b>3 apps</b><span>built with AI and published</span></li>
 </ul>
 
 </div>
@@ -175,24 +175,24 @@
 <div class="log" id="log" tabindex="0" role="region" aria-label="Steering log"></div>
 <div class="kinds">
 <article id="k-cd"><h3>Column Drive (CD)</h3><p>A motor turns the steering column through a worm gear.</p><ul class="dots"><li>For compact and mid-size cars that need less steering force</li><li>The motor and column come as one unit inside the cabin</li><li>The shaft fixes the ratio, so full lock takes almost two turns in this model</li></ul></article>
-<article id="k-bd"><h3>Belt Drive (BD)</h3><p>A motor beside the rack pushes it through a toothed belt and a ball nut.</p><ul class="dots"><li>High rack force: up to 21 kN in ZF's published data</li><li>For SUVs and cars with a heavy front axle</li><li>The shaft is still there, so full lock takes over 1.7 turns in this model</li></ul></article>
+<article id="k-bd"><h3>Belt Drive (BD)</h3><p>A motor beside the rack pushes it through a toothed belt and a ball nut.</p><ul class="dots"><li>High rack force, because the motor acts straight on the rack</li><li>For SUVs and cars with a heavy front axle</li><li>The shaft is still there, so full lock takes over 1.7 turns in this model</li></ul></article>
 <article id="k-sbw"><h3>Steer-by-Wire (SbW)</h3><p>No shaft. A sensor reads the steering wheel, and a motor moves the rack.</p><ul class="dots"><li>A small steering turn gives a large tyre angle: full lock in about 200°</li><li>The ratio is quick for parking and calmer at high speed</li><li>A small motor gives road feel, and backup parts take over if one fails</li></ul></article>
 </div>
 </div>
 <p class="simnote">This is a teaching model with simulated values. Movements are drawn larger than real. It is not a design from my employer or its customers.</p>
-<p class="simnote">Public sources: <a href="https://www.zf.com/products/en/cars/products_64217.html">ZF Belt Drive</a>, <a href="https://press.zf.com/press/en/releases/release_89553.html">ZF Steer-by-Wire</a>, <a href="https://media.lexus.co.uk/?p=81826">Lexus Steer-by-Wire</a> and <a href="https://bosch-mobility.com/en/solutions/steering/electric-power-steering-with-servo-unit-on-the-steering-column">Bosch column drive</a>.</p>
+<p class="simnote">Public sources: <a href="https://media.lexus.co.uk/?p=81826">Lexus Steer-by-Wire</a> and <a href="https://bosch-mobility.com/en/solutions/steering/electric-power-steering-with-servo-unit-on-the-steering-column">Bosch column drive</a>.</p>
 </section>
 
 <section class="s" id="work">
 <h2>Steering, inverters and motor control</h2>
 <p class="sub">My core work since 2017, from MATLAB models to AUTOSAR integration and customer release.</p>
-<article class="job"><div><h3>ZF Group</h3><p class="when">Dec 2021 – Present</p><p class="where">Hyderabad. Steer-by-Wire steering, ASIL-D</p></div>
+<article class="job"><div><h3>Automotive Tier-1 supplier</h3><p class="when">Dec 2021 – Present</p><p class="where">Hyderabad. Steer-by-Wire steering, ASIL-D</p></div>
 <div><p class="title">Technical Lead, earlier Integration Specialist</p><ul class="dots">
-<li>Lead a 20-engineer team that develops and integrates Steer-by-Wire software for global car makers</li>
+<li>Lead a team that develops and integrates Steer-by-Wire software for global car makers</li>
 <li>Own delivery of the complete steering software, from release and documentation to review readiness, while handling customers and critical deadlines</li>
 <li>Use AI in daily work to automate debugging, remove repetitive tasks and build new tools</li>
 <li>Integrate the AUTOSAR ASW and BSW stack, and configure OS, RTE, BswM and NvM</li>
-<li>Cut build time from 18 minutes to 4, proven with hardware testing</li>
+<li>Cut software build time through CI/CD improvements, proven with hardware testing</li>
 <li>Turned a complex software component into a reusable library, which won an Excellence Award</li></ul></div></article>
 <article class="job"><div><h3>KPIT Technologies</h3><p class="when">Aug 2017 – Nov 2021</p><p class="where">Pune and Bengaluru. Inverter and BMS projects</p></div>
 <div><p class="title">Senior Software Engineer, earlier Software Engineer and Intern</p><ul class="dots">
@@ -248,8 +248,8 @@
 </dl>
 <div class="side">
 <h3>Awards</h3><ul>
-<li>Three Excellence Awards<span>ZF Group, the latest in Q1 2026</span></li>
-<li>Star Team Award and ten Spot Awards<span>ZF Group</span></li>
+<li>Three Excellence Awards<span>Current employer</span></li>
+<li>Star Team Award and ten Spot Awards<span>Current employer</span></li>
 <li>Two Innovation Awards<span>KPIT, for encrypted S-Function code</span></li></ul>
 <h3>Education</h3><ul>
 <li>M.Tech, Power Electronics and Electrical Drives<span>NIT Surat, 2018</span></li>
@@ -265,8 +265,8 @@
 <p class="foot">Adarsh Kumar, Hyderabad, India. This is my personal site. It does not represent my employer.</p>
 </div></footer>
 </main>
-<script src="assets/site.js?v=7"></script>
-<script src="assets/steering.js?v=7"></script>
-<script type="module" src="assets/inside.js?v=7"></script>
+<script src="assets/site.js?v=8"></script>
+<script src="assets/steering.js?v=8"></script>
+<script type="module" src="assets/inside.js?v=8"></script>
 </body>
 </html>
