@@ -67,3 +67,4 @@ table{width:100%;border-collapse:collapse;margin-top:10px;font-size:17px;font-va
 @media(max-height:560px) and (min-width:560px){#rigang{display:none}}
 @media(prefers-reduced-motion:reduce){#zone.in{animation-name:zoneF}@keyframes zoneF{0%,100%{opacity:0}14%,72%{opacity:1}}}
 .menu2 .btn:disabled{background:#475560;border-color:#475560;color:#fff!important;cursor:wait}
+.in .gnow{font-size:16px;margin-top:12px}.gnow:empty{display:none}

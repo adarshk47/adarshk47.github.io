@@ -54,9 +54,9 @@ const g=new T.Group(),m=new T.Mesh(LITE[key].g,liteM),tm=new T.MeshBasicMaterial
 const wh=[];for(const a of AX)for(const s of[-1,1]){const w=new T.Mesh(LW,wheelM);w.position.set(s*TR,R,a-H0);g.add(w);wh.push(w)}
 return{g,roll(d){for(const w of wh)w.rotation.x-=d/R},brake(o){tm.color.set(o?0xff3020:0x8a1610)},blink(){},steer(){},len:4.6,wd:1.85}}
 let SHG,SHM;
-export function makeCar({color=0xff6a0a,step=.03,name=null,inside=false,simple=false}={}){
+export function makeCar({color=0xff6a0a,step=.03,name=null,inside=false,simple=false,flake=null}={}){
 const g=new T.Group(),paint=simple?std(color,{roughness:.3,metalness:.45}):new T.MeshPhysicalMaterial({color,roughness:.36,metalness:.55,clearcoat:1,clearcoatRoughness:.04,envMapIntensity:1.15});
-const S=shell(step),skin=new T.Group();g.add(skin);
+flake?.(paint);const S=shell(step),skin=new T.Group();g.add(skin);
 const glass=simple?M.glass:new T.MeshPhysicalMaterial({color:0x10181d,roughness:.03,metalness:.2,transparent:true,opacity:.74,clearcoat:1,clearcoatRoughness:.02,envMapIntensity:1.5}),trim=simple?M.black:M.black.clone();trim.side=2;const roof=simple?M.roof:M.roof.clone();
 const lm=new T.MeshStandardMaterial({color:0xffffff,emissive:0xfff3d8,emissiveIntensity:1.1,roughness:.15}),tm=new T.MeshStandardMaterial({color:0x8a0d08,emissive:0xff1a10,emissiveIntensity:.45,roughness:.15}),im=[0,1].map(()=>new T.MeshStandardMaterial({color:0xa85a08,emissive:0xff9a00,emissiveIntensity:0,roughness:.2}));
 const body=new T.Mesh(S.body,[paint,trim]),cab=new T.Mesh(S.cab,[glass,paint,roof]);body.castShadow=cab.castShadow=true;skin.add(body,new T.Mesh(S.under,simple?LIN:trim),cab);
@@ -85,7 +85,7 @@ roll(d){for(const q of wh)q.w.rotation.x-=d/R},
 brake(on){tm.emissiveIntensity=on?3.4:car.lit?1.1:.45},
 lights(on){car.lit=on;lm.emissiveIntensity=on?2.6:1.1},
 blink(l,r){im[0].emissiveIntensity=l?3.2:0;im[1].emissiveIntensity=r?3.2:0},
-xray(on){for(const m of[paint,glass,trim,roof,lm,tm,...im]){m.transparent=on||m===glass;m.opacity=on?(m===glass||m===roof?.05:.1):m===glass?.74:1;m.depthWrite=!on;m.needsUpdate=true}paint.color.set(on?0xb9d4e4:color);skin.renderOrder=on?5:0;skin.children.forEach(c=>{if(c.material?.color&&c.geometry?.type==='BoxGeometry'&&![trim,lm,tm,...im].includes(c.material))c.visible=!on})},
+xray(on,k=1){for(const m of[paint,glass,trim,roof,lm,tm,...im]){m.transparent=on||m===glass;m.opacity=on?(m===glass||m===roof?.05:.1)*k:m===glass?.74:1;m.depthWrite=!on;m.needsUpdate=true}paint.color.set(on?0xb9d4e4:color);skin.renderOrder=on?5:0;skin.children.forEach(c=>{if(c.material?.color&&c.geometry?.type==='BoxGeometry'&&![trim,lm,tm,...im].includes(c.material))c.visible=!on})},
 steer(d){for(const q of wh)if(q.front)q.p.rotation.y=-d}};
 if(inside)addInside(car);return car}
 let shT;function shadowTex(){if(shT)return shT;const c=document.createElement('canvas');c.width=64;c.height=128;const x=c.getContext('2d');x.translate(32,64);x.scale(1,2);const q=x.createRadialGradient(0,0,10,0,0,31);q.addColorStop(0,'rgba(0,0,0,.95)');q.addColorStop(.65,'rgba(0,0,0,.7)');q.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=q;x.fillRect(-32,-32,64,64);return shT=new T.CanvasTexture(c)}
