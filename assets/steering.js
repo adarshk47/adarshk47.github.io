@@ -14,7 +14,7 @@ const later=(d,fn)=>q.push([t+d,fn]);
 const WHO={2:'Level 2: the car helps. The driver watches the road and stays responsible.',3:'Level 3: the car drives. The driver must take over when asked.',4:'Level 4: the car drives itself inside its area. No driver is needed.'};
 const joined=()=>ty!=='sbw';
 function reset(){f=F[lv][fi];t=s=ph=act=next=0;v=1;mode='auto';fault=false;q=[];lines=[];box.textContent='';
-['cd','bd','sbw'].forEach(k=>$('k-'+k).className=k===ty?'on':'');$('shaft').style.display=$('pin').style.display=joined()?'':'none';$('g-sbw').style.display=ty==='sbw'?'':'none';$('g-cd').style.display=ty==='cd'?'':'none';$('g-bd').style.display=ty==='cd'?'none':'';
+$('spec').dataset.ty=ty;['cd','bd','sbw'].forEach(k=>$('k-'+k).className=k===ty?'on':'');$('shaft').style.display=$('pin').style.display=joined()?'':'none';$('g-sbw').style.display=ty==='sbw'?'':'none';$('g-cd').style.display=ty==='cd'?'':'none';$('g-bd').style.display=ty==='cd'?'none':'';
 const l4=lv===4;if(l4)for(const k of['shaft','pin','g-sbw','g-cd'])$(k).style.display='none';if(l4)$('g-bd').style.display='';$('hw').style.display=l4?'none':'';$('nowheel').style.display=l4?'':'none';document.querySelectorAll('.hwire').forEach(e=>e.style.display=l4?'none':'');document.querySelectorAll('[name=ty]').forEach(e=>{e.disabled=l4;e.checked=e.value===ty});
 $('fail').textContent='Fail ECU lane A';lane();who(WHO[lv]);
 log('System',`${T[ty][0]} selected`);log('ECU','Lanes A and B passed the self-check');log('Sensors','Lane lines found'+(f.lead||f.lc?', vehicle ahead detected':''));log('ADAS',`Level ${lv} on: ${f.n}`);

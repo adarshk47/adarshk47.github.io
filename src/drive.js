@@ -4,7 +4,7 @@ import{END,OUT,IN,EDGE,MED,cx,phi,kap,pos,zone,ZONES,buildWorld,applyWeather,wea
 const $=i=>document.getElementById(i),clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t;
 const L=2.8;
 /* ---------- types ---------- */
-const TY={cd:{n:'Column Drive',lag:7,ratio:()=>17,car:'Compact city car'},bd:{n:'Belt Drive',lag:9.5,ratio:()=>15.5,car:'Large car or SUV'},sbw:{n:'Steer-by-Wire',lag:14,ratio:v=>lerp(5,15,clamp(v*3.6/90,0,1)),car:'Car made for self-driving'}};
+const TY={cd:{n:'Column Drive',lag:7,ratio:()=>17,car:'Small or mid-size car'},bd:{n:'Belt Drive',lag:9.5,ratio:()=>15.5,car:'Large car or SUV'},sbw:{n:'Steer-by-Wire',lag:14,ratio:v=>lerp(5,15,clamp(v*3.6/90,0,1)),car:'Car made for self-driving'}};
 const LV={0:'No help',2:'Level 2',4:'Level 4'};
 /* ---------- state ---------- */
 let R,S,C,me,beam,world,ty='sbw',lv=2,G=null,keys={},touch={go:false,brake:false,steer:null},xr=false,view=0,muted=false,ac,prev,mode='menu',ready=false,pr=1,prT=0,slow=.0167,shd=true,gq='auto',hiq=false,gf=null,envLo=null,em=null,PT=null,spot=null,built=null;

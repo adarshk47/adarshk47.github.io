@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#14191E">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/barlow-cond-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=8">
+<link rel="stylesheet" href="assets/site.css?v=9">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -174,13 +174,26 @@
 <div class="act"><button class="btn" id="fail" type="button">Fail ECU lane A</button><button class="btn alt" id="pause" type="button">Pause</button><button class="btn alt" id="save" type="button">Save log</button></div>
 <div class="log" id="log" tabindex="0" role="region" aria-label="Steering log"></div>
 <div class="kinds">
-<article id="k-cd"><h3>Column Drive (CD)</h3><p>A motor turns the steering column through a worm gear.</p><ul class="dots"><li>For compact and mid-size cars that need less steering force</li><li>The motor and column come as one unit inside the cabin</li><li>The shaft fixes the ratio, so full lock takes almost two turns in this model</li></ul></article>
-<article id="k-bd"><h3>Belt Drive (BD)</h3><p>A motor beside the rack pushes it through a toothed belt and a ball nut.</p><ul class="dots"><li>High rack force, because the motor acts straight on the rack</li><li>For SUVs and cars with a heavy front axle</li><li>The shaft is still there, so full lock takes over 1.7 turns in this model</li></ul></article>
-<article id="k-sbw"><h3>Steer-by-Wire (SbW)</h3><p>No shaft. A sensor reads the steering wheel, and a motor moves the rack.</p><ul class="dots"><li>A small steering turn gives a large tyre angle: full lock in about 200°</li><li>The ratio is quick for parking and calmer at high speed</li><li>A small motor gives road feel, and backup parts take over if one fails</li></ul></article>
+<article id="k-cd"><h3>Column Drive (CD)</h3><p>A motor turns the steering column through a worm gear.</p><ul class="dots"><li>Bosch lists up to 100 Nm of steering help, for small and mid-size cars</li><li>Motor, sensors and control unit sit on the column, so it reaches the car factory ready to fit</li><li>One set of parts can serve different cars, because the steering feel is set in software</li></ul></article>
+<article id="k-bd"><h3>Belt Drive (BD)</h3><p>A motor beside the rack pushes it through a toothed belt and a ball nut.</p><ul class="dots"><li>Bosch lists up to 25 kN of force on the rack</li><li>For mid-size and sports cars, SUVs and vans, with a high-load version for pick-ups</li><li>Bosch builds it to ASIL-D, the strictest car safety level, so it can support automated driving</li></ul></article>
+<article id="k-sbw"><h3>Steer-by-Wire (SbW)</h3><p>No shaft. A sensor reads the steering wheel, and a motor moves the rack.</p><ul class="dots"><li>The steering ratio changes with speed. Lexus needs only 200° to each side for full lock</li><li>Software can soften a pothole or let the driver feel more of the road</li><li>The steering wheel can slide into the dashboard when the car drives itself</li></ul></article>
 </div>
+<h3 class="spech" id="spech">Features side by side</h3>
+<table class="spec" id="spec" data-ty="sbw" aria-labelledby="spech"><thead><tr><th scope="col">Feature</th><th scope="col" class="cd">Column Drive (CD)</th><th scope="col" class="bd">Belt Drive (BD)</th><th scope="col" class="sbw">Steer-by-Wire (SbW)</th></tr></thead><tbody>
+<tr><th scope="row">Where the motor sits</th><td class="cd" data-n="Column Drive (CD)">On the steering column, inside the cabin</td><td class="bd" data-n="Belt Drive (BD)">Beside the rack, under the bonnet</td><td class="sbw" data-n="Steer-by-Wire (SbW)">One at the steering wheel for road feel, one at the rack to turn the tyres</td></tr>
+<tr><th scope="row">How the force travels</th><td class="cd" data-n="Column Drive (CD)">Worm gear, column, shaft, then rack</td><td class="bd" data-n="Belt Drive (BD)">Toothed belt and ball nut, straight to the rack</td><td class="sbw" data-n="Steer-by-Wire (SbW)">Electric signal to the rack motor, with no shaft</td></tr>
+<tr><th scope="row">Steering help</th><td class="cd" data-n="Column Drive (CD)">Bosch: up to 100 Nm. Nexteer: 40 to 95 Nm, or 110 Nm in the high-output version</td><td class="bd" data-n="Belt Drive (BD)">Bosch: up to 25 kN on the rack</td><td class="sbw" data-n="Steer-by-Wire (SbW)">Set by the rack motor. Bosch offers it from small cars to vans</td></tr>
+<tr><th scope="row">Load on the front axle</th><td class="cd" data-n="Column Drive (CD)">Bosch: up to 1,000 kg (2018)</td><td class="bd" data-n="Belt Drive (BD)">Bosch: up to 1,600 kg for the standard version (2018)</td><td class="sbw" data-n="Steer-by-Wire (SbW)">Depends on the rack motor</td></tr>
+<tr><th scope="row">Steering ratio</th><td class="cd" data-n="Column Drive (CD)">Fixed by the gear. 17 to 1 in this model</td><td class="bd" data-n="Belt Drive (BD)">Fixed at about 15.5 to 1 in this model. Bosch also offers a variable ratio</td><td class="sbw" data-n="Steer-by-Wire (SbW)">Changes with speed. 5 to 1 up to 15 to 1 in this model</td></tr>
+<tr><th scope="row">Road feel</th><td class="cd" data-n="Column Drive (CD)">Comes up the shaft</td><td class="bd" data-n="Belt Drive (BD)">Comes up the shaft, with low friction</td><td class="sbw" data-n="Steer-by-Wire (SbW)">Made by the steering wheel motor. Bosch can filter, soften or strengthen it</td></tr>
+<tr><th scope="row">If a part fails</th><td class="cd" data-n="Column Drive (CD)">The shaft still turns the tyres</td><td class="bd" data-n="Belt Drive (BD)">The shaft still turns the tyres. The newer Bosch control unit adds extra safety</td><td class="sbw" data-n="Steer-by-Wire (SbW)">Nexteer: two controllers and two power supplies, and the backup takes over in milliseconds. JTEKT: a backup power unit to reach a safe place</td></tr>
+<tr><th scope="row">Driver assistance</th><td class="cd" data-n="Column Drive (CD)">Lane keeping and parking help. Nexteer lists its Pro version for Level 2 and above</td><td class="bd" data-n="Belt Drive (BD)">Lane keeping, parking and traffic jam help, and ready for automated driving</td><td class="sbw" data-n="Steer-by-Wire (SbW)">Nexteer lists it for Level 0 to Level 5</td></tr>
+<tr><th scope="row">Seen in</th><td class="cd" data-n="Column Drive (CD)">Small and mid-size cars</td><td class="bd" data-n="Belt Drive (BD)">Sports cars, SUVs, vans and pick-ups</td><td class="sbw" data-n="Steer-by-Wire (SbW)">Lexus RZ and Toyota e-Palette, with JTEKT parts</td></tr>
+</tbody></table>
 </div>
-<p class="simnote">This is a teaching model with simulated values. Movements are drawn larger than real. It is not a design from my employer or its customers.</p>
-<p class="simnote">Public sources: <a href="https://media.lexus.co.uk/?p=81826">Lexus Steer-by-Wire</a> and <a href="https://bosch-mobility.com/en/solutions/steering/electric-power-steering-with-servo-unit-on-the-steering-column">Bosch column drive</a>.</p>
+<p class="simnote">The drawing and its log are a teaching model with simulated values, and movements are drawn larger than real. The model ratios are typical values, not one product.</p>
+<p class="simnote">Product figures come from the public pages of the companies named, checked in December 2026. Nm is turning help at the column and kN is push on the rack, so the two cannot be compared directly. Nothing here comes from my employer or its customers.</p>
+<p class="simnote">Sources: <a href="https://www.bosch-mobility.com/en/solutions/steering/electric-power-steering-with-servo-unit-on-the-steering-column">Bosch column drive</a>, <a href="https://www.bosch-mobility.com/en/solutions/steering/electric-power-steering-belt-drive-servo-unit">Bosch belt drive</a>, <a href="https://www.bosch.co.jp/aee2018/pdf/bosch-automotive-engineering-exposition-2018-automated-as-electric-power-steering-system-servolectric_r-product-information-en-01.pdf">Bosch axle loads, 2018 (PDF)</a>, <a href="https://www.bosch-mobility.com/en/solutions/steering/steer-by-wire/">Bosch Steer-by-Wire</a>, <a href="https://www.bosch-mobility.com/en/solutions/steering/steering-rack-actuator">Bosch rack motor</a>, <a href="https://www.nexteer.com/electric-power-steering/column-assisted-electric-power-steering/">Nexteer column drive</a>, <a href="https://www.nexteer.com/?p=8997">Nexteer modular column drive</a>, <a href="https://www.nexteer.com/steer-by-wire/">Nexteer Steer-by-Wire</a>, <a href="https://www.just-auto.com/news/nexteer-puts-steer-by-wire-into-series-production/">Nexteer backup design</a>, <a href="https://www.jtekt.co.jp/e/news/2025/004779.html">JTEKT backup power</a>, <a href="https://www.jtekt.co.jp/e/news/2026/005418.html">JTEKT vehicles</a>, <a href="https://media.lexus.co.uk/?p=81826">Lexus Steer-by-Wire</a>.</p>
 </section>
 
 <section class="s" id="work">
@@ -266,7 +279,7 @@
 </div></footer>
 </main>
 <script src="assets/site.js?v=8"></script>
-<script src="assets/steering.js?v=8"></script>
+<script src="assets/steering.js?v=9"></script>
 <script type="module" src="assets/inside.js?v=9"></script>
 </body>
 </html>
