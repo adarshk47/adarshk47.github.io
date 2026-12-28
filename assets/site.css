@@ -258,7 +258,7 @@ html{scroll-padding-top:112px}
 @keyframes kerb{to{transform:translateX(-920px)}}
 .rail{animation-duration:3.2s}
 .tar{background:linear-gradient(#3A5064,#22364A)}
-.auto{bottom:calc(26% - 30px);left:0;width:150px;height:auto;overflow:visible;animation:auto 15s linear infinite}
+.scene .auto{bottom:calc(26% - 30px);left:0;width:150px;height:auto;overflow:visible;animation:auto 15s linear infinite}
 @keyframes auto{0%{transform:translateX(calc(100vw + 60px))}62%,100%{transform:translateX(-260px)}}
 .stop{background:#fff;border-color:var(--ink);color:var(--ink)}.stop:hover{background:var(--ink);color:#fff}
 .hero .beam,.hero .glow{display:none}
@@ -331,12 +331,35 @@ html{scroll-padding-top:112px}
 .facts{gap:0}.facts li:nth-child(3){border-left:0}.facts li:nth-child(n+3){border-top:3px solid #fff}
 .job{grid-template-columns:96px minmax(0,1fr);gap:14px 22px}.job>div:last-child{grid-column:2}.stone{width:96px;height:96px;border-radius:48px 48px 5px 5px;font-size:32px;background:linear-gradient(#FFC61A 0 38px,#fff 38px);grid-row:span 2}.job:before{left:42px}
 .steps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 28px;align-items:center}.lamp{width:64px;height:64px;grid-row:span 2;margin:12px}.steps h3{padding:0;align-self:end}.steps p{align-self:start;margin-top:2px}}
-@media(max-width:640px){.hero.dark{background:linear-gradient(#6FC0EE 0,#B5E0F6 44%,#FFE9C9 72%,#FFD49B 84%,var(--tar) 84%)}.near,.lit{height:170px;-webkit-mask-size:auto 100%;mask-size:auto 100%}.near{animation-name:mv2s}.lit{animation-name:mv2s}.sun{width:120px;height:120px;bottom:22%;left:60%}.auto{width:104px;bottom:calc(16% - 18px)}
+@media(max-width:640px){.hero.dark{background:linear-gradient(#6FC0EE 0,#B5E0F6 44%,#FFE9C9 72%,#FFD49B 84%,var(--tar) 84%)}.near,.lit{height:170px;-webkit-mask-size:auto 100%;mask-size:auto 100%}.near{animation-name:mv2s}.lit{animation-name:mv2s}.sun{width:120px;height:120px;bottom:22%;left:60%}.scene .auto{width:104px;bottom:calc(16% - 18px)}
 .facts a{padding:16px 14px 12px}.facts b{font-size:32px}.facts span{font-size:16px}.gantry{margin-top:34px}
 .lanes{margin-left:-18px;margin-right:-18px;border-radius:0}.contact{min-height:820px}.contact .scene{--b:15%}.contact .tar{height:15%}.contact{background:linear-gradient(#0B1E47 0,#1E3A78 52%,#54468F 74%,#B0567F 85%,#12283B 85%)}.contact .car{bottom:30px}
 .job{grid-template-columns:minmax(0,1fr)}.job>div:last-child{grid-column:1}.stone{grid-row:auto}.job:before{display:none}.job{padding-bottom:34px}}
 @keyframes mv2s{to{transform:translateX(-1330.4px)}}
 @media(min-width:1240px) and (max-height:800px){.hero .poles{display:none}.sun{left:auto;right:24%;bottom:34%}}
-@media(prefers-reduced-motion:reduce){.facts,.facts svg,.lamp,.pl li,.lanebox>div+div:before,.sun{animation:none!important}.auto,.cl.b{display:none}.cl{left:12%}}
+@media(prefers-reduced-motion:reduce){.facts,.facts svg,.lamp,.pl li,.lanebox>div+div:before,.sun{animation:none!important}.scene .auto,.cl.b{display:none}.cl{left:12%}}
 .contact.plain{min-height:0;background:var(--road);padding:26px 0}.contact.plain .foot{margin-top:0!important}
 .hero .poles{display:none}
+
+/* ---------- camera moves: whip pan between pages, parallax and dolly in the hero, moving type ---------- */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:whipo .26s cubic-bezier(.6,0,1,.6) both}::view-transition-new(root){animation:whipn .42s cubic-bezier(0,.55,.15,1) both}
+@keyframes whipo{to{transform:translateX(-70%) skewX(-10deg);filter:blur(16px)}}@keyframes whipn{from{transform:translateX(75%) skewX(-10deg);filter:blur(16px)}}
+.fly .kw2{display:inline-block;white-space:nowrap}.fly i{display:inline-block;font-style:normal;animation:fly 1.05s cubic-bezier(.1,.85,.2,1) both;animation-delay:calc(var(--i)*38ms)}
+@keyframes fly{0%{transform:translateX(105vw) skewX(24deg) scaleX(1.7)}72%{transform:translateX(-.05em) skewX(-7deg)}100%{transform:none}}
+#top .sun{translate:calc(var(--mx,0)*-8px) calc(var(--hy,0)*150px)}
+#top .far{translate:calc(var(--mx,0)*-16px) calc(var(--hy,0)*76px)}
+#top .near{translate:calc(var(--mx,0)*-34px) calc(var(--hy,0)*34px)}
+#top .car{translate:calc(var(--mx,0)*14px + var(--hy,0)*5vw) 0;scale:calc(1 + var(--hy,0)*.16);transform-origin:50% 90%}
+#top .far,#top .near{left:-60px}
+#top .ht{translate:0 calc(var(--hy,0)*-46px)}
+.car .bob{rotate:var(--pitch,0deg);transform-origin:500px 260px}
+.hero .sun:before{content:"";position:absolute;inset:-430px;border-radius:50%;background:repeating-conic-gradient(#FFF6DC 0 5deg,transparent 9deg 15deg,#FFF6DC88 18deg 20deg,transparent 24deg 30deg);-webkit-mask:radial-gradient(closest-side,transparent 17%,#0009 20%,transparent 92%);mask:radial-gradient(closest-side,transparent 17%,#0009 20%,transparent 92%);animation:sp 170s linear infinite}
+.kite{width:74px;height:auto;overflow:visible;--kx:calc(var(--mx,0)*-24px)}.kite g{transform-origin:60px 52px;animation:kite 5.6s ease-in-out infinite alternate}.kite .ks{fill:none;stroke:#0A2742;stroke-width:1.4;opacity:.45}
+.k1{right:33%;top:7%;translate:var(--kx) calc(var(--hy,0)*-60px);animation:kfly 11s ease-in-out infinite alternate}.k2{right:47%;top:19%;width:46px;translate:calc(var(--kx)*.6) calc(var(--hy,0)*-30px);animation:kfly 14s -5s ease-in-out infinite alternate}.k3{right:9%;top:21%;width:58px;translate:calc(var(--kx)*.8) calc(var(--hy,0)*-44px);animation:kfly 12.5s -8s ease-in-out infinite alternate}
+@keyframes kite{0%{transform:rotate(-15deg)}45%{transform:rotate(9deg)}100%{transform:rotate(21deg) scaleX(.86)}}
+@keyframes kfly{0%{transform:translate(-26px,16px)}38%{transform:translate(20px,-14px)}70%{transform:translate(44px,12px)}100%{transform:translate(-6px,-24px)}}
+@media(max-width:1000px){.k2{display:none}}@media(max-width:640px){.k1{right:8%;top:42%;width:44px}.k3{right:40%;top:48%;width:34px}.hero .sun:before{inset:-260px}}
+.lab{transition:opacity .25s}.macro .lab:not(.key){opacity:0}
+.btn,.seg span,.stop{transition:transform .12s cubic-bezier(.3,1.6,.5,1),background-color .15s,border-color .15s,color .15s}.btn:active,.stop:active,.seg label:active span{transform:scale(.95)}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}.fly i,.kite,.kite g,.hero .sun:before{animation:none!important}#top .scene>*,#top .ht{translate:none!important;scale:none}.cl.b{scale:.62}.btn,.seg span,.stop{transition:none}}

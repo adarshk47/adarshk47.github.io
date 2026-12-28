@@ -69,18 +69,19 @@ const bar=box(1.38,.037,.03,tm);skin.add(at(bar,0,.851,H0-.004));for(const s of[
 skin.add(at(box(1.36,.15,.05,trim),0,.35,H0-.012),at(box(1.0,.22,.03,trim),0,.615,H0-.006),at(box(.62,.035,.05,M.steel),0,.29,H0+.004));
 // nose: slim intake and a light strip
 skin.add(at(box(1.0,.1,.05,trim),0,.41,-H0+.012),at(box(1.2,.03,.03,lm),0,.61,-H0+.006));
+const c0=()=>skin.children.length;let k0=0;
 if(!simple){for(const s of[-1,1]){let o=new T.Mesh(e,paint);o.scale.set(.115,.066,.075);o.rotation.y=-s*.15;skin.add(at(o,s*1.02,1.0,-.86));o=box(.1,.022,.05,trim);skin.add(at(o,s*.92,.965,-.85));o=new T.Mesh(new T.PlaneGeometry(.17,.095),M.rim);skin.add(at(o,s*1.02,1.0,-.783));
 // door gaps and flush handles follow the skin
 const gap=pts=>{const c=new T.CatmullRomCurve3(pts.map(([u,y])=>V(s*(surf(u,y)+.001),y,u-H0)));skin.add(new T.Mesh(new T.TubeGeometry(c,24,.0045,5),trim))};gap([[1.5,.29],[1.47,.45],[1.46,.7],[1.52,.86],[1.56,.92]]);gap([[2.62,.29],[2.64,.5],[2.67,.75],[2.68,.93]]);gap([[3.22,.33],[3.36,.52],[3.6,.76],[3.62,.94]]);gap([[1.5,.29],[2,.285],[2.62,.29],[3.22,.33]]);
 for(const u of[2.36,3.3]){o=box(.012,.024,.19,M.rimd);skin.add(at(o,s*(surf(u,.79)+.002),.79,u-H0))}}
 // cabin: seats, dashboard, screen
-const seat=std(0x2a2f34,{roughness:.85});for(const s of[-1,1]){skin.add(at(box(.46,.14,.5,seat),s*.37,.62,.1));let o=box(.44,.62,.13,seat);o.rotation.x=.22;skin.add(at(o,s*.37,.92,.4),at(box(.22,.13,.09,seat),s*.37,1.24,.5))}let o=box(1.2,.5,.14,seat);o.rotation.x=.3;skin.add(at(o,0,.86,1.2),at(box(1.4,.16,.34,seat),0,.86,-.72));o=box(.36,.2,.02,new T.MeshStandardMaterial({color:0x0c1a22,emissive:0x2f8fb8,emissiveIntensity:.5}));o.rotation.x=-.25;skin.add(at(o,0,1.0,-.55));
+k0=c0();const seat=std(0x2a2f34,{roughness:.85});for(const s of[-1,1]){skin.add(at(box(.46,.14,.5,seat),s*.37,.62,.1));let o=box(.44,.62,.13,seat);o.rotation.x=.22;skin.add(at(o,s*.37,.92,.4),at(box(.22,.13,.09,seat),s*.37,1.24,.5))}let o=box(1.2,.5,.14,seat);o.rotation.x=.3;skin.add(at(o,0,.86,1.2),at(box(1.4,.16,.34,seat),0,.86,-.72));o=box(.36,.2,.02,new T.MeshStandardMaterial({color:0x0c1a22,emissive:0x2f8fb8,emissiveIntensity:.5}));o.rotation.x=-.25;skin.add(at(o,0,1.0,-.55));for(let i=k0;i<c0();i++)skin.children[i].userData.cab=1;
 o=new T.Mesh(new T.ConeGeometry(.035,.1,4),trim);o.scale.z=2.4;skin.add(at(o,0,1.44,1.0))}
 const decals=[];
 if(name){skin.add(at(new T.Mesh(new T.PlaneGeometry(.82,.17),new T.MeshBasicMaterial({map:textTex(name.toUpperCase(),{w:410,h:85,f:70,edge:'#14191E'}),toneMapped:false,color:0xe6e6e6})),0,.62,H0+.012));for(const s of[-1,1]){const d=new T.Mesh(new T.PlaneGeometry(1.15,.2),new T.MeshBasicMaterial({map:textTex(name,{w:720,h:128,bg:null,fg:'#fff',f:112}),transparent:true}));d.rotation.y=s*Math.PI/2;skin.add(at(d,s*.915,.5,.02));decals.push(d)}}
 const sh=new T.Mesh(new T.PlaneGeometry(2.5,5.3),new T.MeshBasicMaterial({map:shadowTex(),transparent:true,depthWrite:false,opacity:.72}));sh.rotation.x=-Math.PI/2;sh.position.y=.014;g.add(sh);
 const wh=[];for(const[i,a]of AX.entries())for(const s of[-1,1]){const p=new T.Group(),w=wheel();p.add(w.g);at(p,s*TR,R,a-H0);g.add(p);wh.push({p,w:w.sp,s,front:i===0})}
-const car={g,skin,decals,paint,glass,wh,shadow:sh,
+const car={g,skin,body,decals,paint,glass,wh,shadow:sh,
 roll(d){for(const q of wh)q.w.rotation.x-=d/R},
 brake(on){tm.emissiveIntensity=on?3.4:car.lit?1.1:.45},
 lights(on){car.lit=on;lm.emissiveIntensity=on?2.6:1.1},

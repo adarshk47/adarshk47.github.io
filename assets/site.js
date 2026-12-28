@@ -23,7 +23,15 @@ let prev,t0;const loop=n=>{const dt=Math.min((n-(prev??n))/1000,.05);prev=n;t0??
 if(!calm.matches){ang+=dt*$('ms').value*5.4;clk+=dt*.7;if(seen||scrollY<900){motor()}if(seen){acc+=dt;while(acc>.03){stepDrive();acc-=.03}drive();conv()}}
 requestAnimationFrame(loop)};requestAnimationFrame(loop);
 })();
-document.getElementById('stop').addEventListener('click',e=>{const o=document.getElementById('scene').classList.toggle('off');e.target.textContent=o?'Drive':'Stop the car'});
+// the hero drives like a car: it arrives fast and slows down, brakes to a stop, and pulls away again
+const ride=(()=>{const sc=document.getElementById('scene'),car=sc.querySelector('.car'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;let v=1,to=1,raf=0,prev;
+const set=()=>{for(const a of sc.getAnimations({subtree:true}))if(a.effect?.getTiming().iterations===Infinity)a.playbackRate=v},tick=n=>{const dt=Math.min((n-(prev??n))/1000,.05);prev=n;const d=to-v,a=Math.sign(d)*Math.min(Math.abs(d)/Math.max(dt,.001),v>1.05?3.2:.95);v+=a*dt;if(Math.abs(to-v)<.02)v=to;set();car.style.setProperty('--pitch',(v===to?0:v>1.05?.5:a>0?-.8:.9)+'deg');if(v!==to)raf=requestAnimationFrame(tick);else{raf=0;prev=undefined;if(!v)sc.classList.add('off')}};
+const go=t=>{to=t;if(t)sc.classList.remove('off');if(!raf){prev=undefined;raf=requestAnimationFrame(tick)}};car.querySelector('.bob').style.transition='rotate .35s cubic-bezier(.3,1.5,.5,1)';
+if(!calm){v=5;go(1)}return{stop(){go(0)},start(){go(1)},get on(){return to>0}}})();
+document.getElementById('stop').addEventListener('click',e=>{ride.on?ride.stop():ride.start();e.target.textContent=ride.on?'Stop the car':'Drive'});
+// parallax: layers move by their distance, with the scroll and with the pointer
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const h=document.getElementById('top');let x=0,tx=0,raf=0;const sc=()=>{const y=scrollY/h.offsetHeight;if(y<=1.1)h.style.setProperty('--hy',Math.min(1,Math.max(0,y)).toFixed(4))};addEventListener('scroll',sc,{passive:true});sc();
+const f=()=>{x+=(tx-x)*.07;h.style.setProperty('--mx',x.toFixed(3));raf=Math.abs(tx-x)>.002?requestAnimationFrame(f):0};if(matchMedia('(pointer:fine)').matches)h.addEventListener('pointermove',e=>{tx=e.clientX/innerWidth*2-1;if(!raf)raf=requestAnimationFrame(f)})})();
 
 // the small car under the header, the colour of the day, and the parts that wait until they are seen
 (()=>{const E=document.documentElement,D=[[0,[230,244,252]],[.3,[240,249,255]],[.55,[255,242,212]],[.76,[255,232,214]],[1,[243,218,232]]],calm=matchMedia('(prefers-reduced-motion: reduce)').matches;let q=false;

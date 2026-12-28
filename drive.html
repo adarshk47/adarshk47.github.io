@@ -14,14 +14,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0A3357">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=10">
-<link rel="stylesheet" href="assets/drive.css?v=7">
+<link rel="stylesheet" href="assets/site.css?v=11">
+<link rel="stylesheet" href="assets/drive.css?v=8">
 </head>
 <body class="game">
 <div id="stage"></div>
 <div id="hud" hidden>
-<dl class="topl card"><div><dt>Score</dt><dd id="sc">0</dd></div><div><dt>To Ideal World</dt><dd id="left">1.8 km</dd></div></dl>
-<div class="topr"><button type="button" id="xr" aria-pressed="false">See inside</button><button type="button" id="mute">Sound off</button><button type="button" id="pause">Pause</button><button type="button" id="quit">Exit</button></div>
+<dl class="topl card"><div><dt>Score</dt><dd id="sc">0</dd></div><div><dt>To Ideal World</dt><dd id="left">1.8 km</dd></div><svg id="mini" viewBox="0 0 230 34" aria-hidden="true"><path id="mway"/><path id="mgo" pathLength="1"/><g id="mdot"><circle r="6.5"/></g></svg></dl>
+<div class="topr"><button type="button" id="cam">View: Chase</button><button type="button" id="xr" aria-pressed="false">See inside</button><button type="button" id="mute">Sound off</button><button type="button" id="pause">Pause</button><button type="button" id="quit">Exit</button></div>
 <div id="zone" aria-live="polite"></div><div id="tip" role="status"></div><div id="notes"></div>
 <div class="botl"><div class="card" id="rig"><p id="rigname"></p>
 <svg viewBox="0 0 200 224" role="img" aria-label="Live steering: steering wheel, shaft, rack and front wheels">
@@ -39,6 +39,8 @@
 <div class="card spd"><div id="kmh">0</div><small>km/h, limit 50</small><span id="brk">Brake</span></div>
 <div class="keys" id="pads"><button type="button" id="il" aria-label="Left indicator">◀ Left<kbd>Q</kbd></button><button type="button" id="horn">Horn<kbd>H</kbd></button><button type="button" id="ir" aria-label="Right indicator">Right ▶<kbd>E</kbd></button><div class="pd"><button type="button" id="stopb">Brake<kbd>Down or Space</kbd></button><button type="button" id="go">Go<kbd>Up</kbd></button></div></div>
 </div>
+<div id="route" hidden aria-hidden="true"><svg id="rmap" viewBox="0 0 600 800"></svg></div>
+<button type="button" id="skip" hidden>Skip</button>
 <div class="panel" id="menu"><div class="in">
 <a class="back" href="./">Back to my profile</a>
 <h1>Drive to Ideal World</h1>
@@ -54,7 +56,7 @@
 <div class="menu2"><fieldset><legend>Driving help</legend><div class="seg"><label><input type="radio" name="gl" value="0"><span>No help</span></label><label><input type="radio" name="gl" value="2" checked><span>Level 2: keeps lane and distance</span></label><label><input type="radio" name="gl" value="4"><span>Level 4: car drives itself</span></label></div></fieldset><fieldset><legend>Weather</legend><div class="seg"><label><input type="radio" name="gw" value="mix" checked><span>Changes on the way</span></label><label><input type="radio" name="gw" value="clear"><span>Clear</span></label><label><input type="radio" name="gw" value="cloudy"><span>Cloudy</span></label><label><input type="radio" name="gw" value="rain"><span>Rain</span></label></div></fieldset><fieldset><legend>Graphics</legend><div class="seg"><label><input type="radio" name="gg" value="auto" checked><span>Auto</span></label><label><input type="radio" name="gg" value="smooth"><span>Smooth</span></label><label><input type="radio" name="gg" value="high"><span>High</span></label><label><input type="radio" name="gg" value="ultra"><span>Ultra</span></label></div></fieldset><button class="btn" type="button" id="startb" disabled>Loading the city</button></div>
 <p id="gnow" class="gnow"></p>
 <h2>Controls</h2>
-<div class="how"><div><b>Arrow keys</b> or WASD: go, brake and steer</div><div><b>Q and E</b>: left and right indicator</div><div><b>H</b>: horn</div><div><b>X</b>: see inside the car</div><div><b>On a phone</b>: drag the steering wheel and hold Go or Brake</div><div><b>P</b>: pause</div></div>
+<div class="how"><div><b>Arrow keys</b> or WASD: go, brake and steer</div><div><b>Q and E</b>: left and right indicator</div><div><b>H</b>: horn</div><div><b>X</b>: see inside the car</div><div><b>On a phone</b>: drag the steering wheel and hold Go or Brake</div><div><b>C</b>: change the view (chase, driver, drone)</div><div><b>P</b>: pause</div></div>
 </div></div>
 <div class="panel" id="end" hidden><div class="in">
 <h1 id="endh" tabindex="-1" style="outline:none">You reached Ideal World</h1>
@@ -66,6 +68,6 @@
 <div class="play"><img src="assets/master-g.webp" width="72" height="72" alt=""><div><h2>Liked this? Play Master G</h2><p>20+ games in one free app, including Ludo, Saanp Seedhi and Raja Mantri.</p></div><a class="btn" href="https://play.google.com/store/apps/details?id=com.memorypuzzle.app">Get it on Google Play</a></div>
 <p class="more3">Also by me: <a href="https://play.google.com/store/apps/details?id=com.lifewithai.app">Life With AI</a> and <a href="https://play.google.com/store/apps/details?id=com.auravision.app">Know Your Aura</a>. <a href="./">See my profile</a>.</p>
 </div></div>
-<script type="module" src="assets/drive.js?v=8"></script>
+<script type="module" src="assets/drive.js?v=9"></script>
 </body>
 </html>
