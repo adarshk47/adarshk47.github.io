@@ -21,7 +21,7 @@ log('System',`${T[ty][0]} selected`);log('ECU','Lanes A and B passed the self-ch
 if(lv===4)log('Steering','No steering wheel, shaft or column in this car');else if(ty==='sbw')log('Steering',lv===2?'Feedback motor gives road feel to the driver':'Steering wheel stays still while the car steers');else log('Steering','Steering wheel turns with the rack');
 if(lv!==4)log('Steering',ty==='sbw'?`Ratio ${RT().toFixed(1)} to 1 at ${f.k} km/h`:`Ratio ${RT()} to 1, fixed by the shaft`);
 next=1.6;draw(0)}
-function lane(){$('la').firstChild.setAttribute('fill',fault?'#B3261E':'#1B6B4C');$('lb').firstChild.setAttribute('fill',fault?'#1B6B4C':'#33404A')}
+function lane(){$('la').firstChild.setAttribute('fill',fault?'#B3261E':'#1B6B4C');$('lb').firstChild.setAttribute('fill',fault?'#1B6B4C':'#2A6A99')}
 function feats(){$('ft').innerHTML=F[lv].map((x,i)=>`<label><input type="radio" name="fe" value="${i}"${i===fi?' checked':''}><span>${x.n}</span></label>`).join('')}
 function fail(){if(fault){reset();return}fault=true;lane();$('fail').textContent='Repair and restart';play(true);
 log('ECU','Lane A stopped answering','e');log('ECU','Lane B has taken over. Steering still works','w');
@@ -48,7 +48,7 @@ $('wl').setAttribute('transform',`rotate(${a} 110 150)`);$('wr').setAttribute('t
 $('rack').setAttribute('d',`M${196+dx} 190H${704+dx}`);$('teeth').setAttribute('stroke-dashoffset',-dx);$('tl').setAttribute('d',`M${196+dx} 190L${L}`);$('tr').setAttribute('d',`M${704+dx} 190L${R}`);
 $('hw').setAttribute('transform',`rotate(${still()?0:h} 260 372)`);$('gear').setAttribute('transform',`rotate(${h} 260 258)`);$('belt').setAttribute('stroke-dashoffset',-dx*3);$('shaftM').setAttribute('stroke-dashoffset',h*.25);
 let e='',e2='',m='';for(let y=-20;y<=470;y+=14){const x=150+cx(s+330-y);e+=`${e?'L':'M'}${x-74} ${y}`;e2+=`${e2?'L':'M'}${x+74} ${y}`;m+=`${m?'L':'M'}${x} ${y}`}
-$('rd').innerHTML=`<path d="${m}" stroke="#36424C" stroke-width="156" fill="none"/><path d="${e}${e2}" stroke="#fff" stroke-width="4" fill="none"/><path d="${m}" stroke="#fff" stroke-width="4" stroke-dasharray="26 24" stroke-dashoffset="${-(s%50)}" fill="none"/>`;
+$('rd').innerHTML=`<path d="${m}" stroke="#3A79A6" stroke-width="156" fill="none"/><path d="${e}${e2}" stroke="#fff" stroke-width="4" fill="none"/><path d="${m}" stroke="#fff" stroke-width="4" stroke-dasharray="26 24" stroke-dashoffset="${-(s%50)}" fill="none"/>`;
 const off=f.lc?mv(ph)[0]:-35,o2=f.lc?mv(ph+.05)[0]:-35,sl=Math.cos(s/f.L)*f.A/f.L+(o2-off)/(.05*(60+f.k*1.5));
 $('ego').setAttribute('transform',`translate(${150+cx(s)+off} 330) rotate(${Math.atan(sl)*57.3})`);
 const y=f.lc?-80+ph*45.7:f.lead,Y=s+330-y;$('lead').style.display=y===undefined?'none':'';if(y!==undefined)$('lead').setAttribute('transform',`translate(${150+cx(Y)-35} ${y}) rotate(${Math.atan(Math.cos(Y/f.L)*f.A/f.L)*57.3})`);

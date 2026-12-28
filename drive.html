@@ -12,10 +12,10 @@
 <meta property="og:description" content="Drive through Gachibowli, HITEC City, Madhapur and Film City, and beat my score.">
 <meta property="og:image" content="https://adarshk47.github.io/assets/og-drive.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#14191E">
+<meta name="theme-color" content="#0A3357">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=9">
-<link rel="stylesheet" href="assets/drive.css?v=6">
+<link rel="stylesheet" href="assets/site.css?v=10">
+<link rel="stylesheet" href="assets/drive.css?v=7">
 </head>
 <body class="game">
 <div id="stage"></div>
@@ -25,15 +25,15 @@
 <div id="zone" aria-live="polite"></div><div id="tip" role="status"></div><div id="notes"></div>
 <div class="botl"><div class="card" id="rig"><p id="rigname"></p>
 <svg viewBox="0 0 200 224" role="img" aria-label="Live steering: steering wheel, shaft, rack and front wheels">
-<g id="rk"><path d="M52 56H148" stroke="#F4F6F7" stroke-width="6"/></g><rect x="66" y="49" width="68" height="14" rx="4" fill="#475560"/><path d="M70 56H130" stroke="#14191E" stroke-width="5" stroke-dasharray="2 4"/>
-<path id="t1" stroke="#A9B5BE" stroke-width="4"/><path id="t2" stroke="#A9B5BE" stroke-width="4"/>
+<g id="rk"><path d="M52 56H148" stroke="#F4F6F7" stroke-width="6"/></g><rect x="66" y="49" width="68" height="14" rx="4" fill="#5C97BF"/><path d="M70 56H130" stroke="#0A3357" stroke-width="5" stroke-dasharray="2 4"/>
+<path id="t1" stroke="#BAD5E8" stroke-width="4"/><path id="t2" stroke="#BAD5E8" stroke-width="4"/>
 <rect id="wl" x="12" y="8" width="20" height="56" rx="6" fill="#F4F6F7"/><rect id="wr" x="168" y="8" width="20" height="56" rx="6" fill="#F4F6F7"/>
-<path id="shaftS" d="M100 136V58" stroke="#A9B5BE" stroke-width="7"/><path id="shaftM" d="M100 136V58" stroke="#FF7A1A" stroke-width="7" stroke-dasharray="4 10"/>
-<g id="mcd"><rect x="44" y="97" width="46" height="22" rx="5" fill="#14191E" stroke="#FF7A1A" stroke-width="2.500"/><text x="67" y="113" text-anchor="middle">Motor</text><circle id="gr" cx="100" cy="108" r="12" fill="#14191E" stroke="#FF7A1A" stroke-width="6" stroke-dasharray="4.200 3.340"/></g>
-<g id="mbd"><rect x="111" y="45" width="13" height="44" rx="5" fill="#14191E" stroke="#FF7A1A" stroke-width="2"/><path id="beltS" d="M117.5 48V87" stroke="#FF7A1A" stroke-width="7" stroke-dasharray="3 3"/><rect x="126" y="70" width="48" height="22" rx="5" fill="#14191E" stroke="#FF7A1A" stroke-width="2.500"/><text x="150" y="86" text-anchor="middle">Motor</text></g>
-<g id="msb"><rect x="64" y="110" width="72" height="22" rx="5" fill="#14191E" stroke="#FF7A1A" stroke-width="2.500"/><text x="100" y="126" text-anchor="middle">Feedback</text></g>
+<path id="shaftS" d="M100 136V58" stroke="#BAD5E8" stroke-width="7"/><path id="shaftM" d="M100 136V58" stroke="#FF9A2E" stroke-width="7" stroke-dasharray="4 10"/>
+<g id="mcd"><rect x="44" y="97" width="46" height="22" rx="5" fill="#0A3357" stroke="#FF9A2E" stroke-width="2.500"/><text x="67" y="113" text-anchor="middle">Motor</text><circle id="gr" cx="100" cy="108" r="12" fill="#0A3357" stroke="#FF9A2E" stroke-width="6" stroke-dasharray="4.200 3.340"/></g>
+<g id="mbd"><rect x="111" y="45" width="13" height="44" rx="5" fill="#0A3357" stroke="#FF9A2E" stroke-width="2"/><path id="beltS" d="M117.5 48V87" stroke="#FF9A2E" stroke-width="7" stroke-dasharray="3 3"/><rect x="126" y="70" width="48" height="22" rx="5" fill="#0A3357" stroke="#FF9A2E" stroke-width="2.500"/><text x="150" y="86" text-anchor="middle">Motor</text></g>
+<g id="msb"><rect x="64" y="110" width="72" height="22" rx="5" fill="#0A3357" stroke="#FF9A2E" stroke-width="2.500"/><text x="100" y="126" text-anchor="middle">Feedback</text></g>
 <text id="gapS" x="60" y="92" text-anchor="middle" style="fill:#FFB4AC">No shaft</text>
-<g id="hw"><circle cx="100" cy="176" r="37" fill="#1E262D" stroke="#fff" stroke-width="8"/><path d="M66 176H134M100 176V210" stroke="#fff" stroke-width="7"/><path d="M100 134V144" stroke="#FF7A1A" stroke-width="10"/></g>
+<g id="hw"><circle cx="100" cy="176" r="37" fill="#13507F" stroke="#fff" stroke-width="8"/><path d="M66 176H134M100 176V210" stroke="#fff" stroke-width="7"/><path d="M100 134V144" stroke="#FF9A2E" stroke-width="10"/></g>
 <text id="nos" x="100" y="160" text-anchor="middle" style="font-size:18px"><tspan x="100">No steering wheel</tspan><tspan x="100" dy="24">required at all</tspan></text></svg><p id="rigang"></p></div>
 <div class="card fe"><dl id="feat"></dl></div></div>
 <div class="card spd"><div id="kmh">0</div><small>km/h, limit 50</small><span id="brk">Brake</span></div>
@@ -49,7 +49,7 @@
 <div class="types"><label><input type="radio" name="gt" value="cd" checked><span><b>Column Drive (CD)</b>The motor helps on the steering column. Bosch lists up to 100 Nm of help. Here the tyres turn 1° for every 17° of steering.<em>Suits small and mid-size cars</em></span></label>
 <label><input type="radio" name="gt" value="bd"><span><b>Belt Drive (BD)</b>A belt motor pushes the rack. Bosch lists up to 25 kN of force. Here the tyres turn 1° for about 15.5° of steering.<em>Suits large cars and SUVs</em></span></label>
 <label><input type="radio" name="gt" value="sbw"><span><b>Steer-by-Wire (SbW)</b>No shaft, only signals, with backup control and power. At low speed 5° of steering turns the tyres 1°. The ratio rises with speed.<em>Suits cars made for self-driving</em></span></label></div>
-<p class="srcn"><a href="./#spech">Compare all features and see the sources</a></p>
+<p class="srcn"><a href="./#cars">See which cars use each type</a></p>
 <p id="l4n" hidden>Level 4 needs no steering wheel, so the car uses its own steering. Your score is not saved.</p>
 <div class="menu2"><fieldset><legend>Driving help</legend><div class="seg"><label><input type="radio" name="gl" value="0"><span>No help</span></label><label><input type="radio" name="gl" value="2" checked><span>Level 2: keeps lane and distance</span></label><label><input type="radio" name="gl" value="4"><span>Level 4: car drives itself</span></label></div></fieldset><fieldset><legend>Weather</legend><div class="seg"><label><input type="radio" name="gw" value="mix" checked><span>Changes on the way</span></label><label><input type="radio" name="gw" value="clear"><span>Clear</span></label><label><input type="radio" name="gw" value="cloudy"><span>Cloudy</span></label><label><input type="radio" name="gw" value="rain"><span>Rain</span></label></div></fieldset><fieldset><legend>Graphics</legend><div class="seg"><label><input type="radio" name="gg" value="auto" checked><span>Auto</span></label><label><input type="radio" name="gg" value="smooth"><span>Smooth</span></label><label><input type="radio" name="gg" value="high"><span>High</span></label><label><input type="radio" name="gg" value="ultra"><span>Ultra</span></label></div></fieldset><button class="btn" type="button" id="startb" disabled>Loading the city</button></div>
 <p id="gnow" class="gnow"></p>
